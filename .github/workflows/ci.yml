@@ -34,8 +34,11 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Executar testes
+      - name: Executar testes unitários
         run: npm test
+
+      - name: Executar testes E2E
+        run: npm run test:e2e
 
       - name: Executar build
         run: npm run build
