@@ -14,6 +14,8 @@ O projeto utiliza NestJS no backend, com persistência de dados em PostgreSQL po
 - TypeORM
 - Docker (opcional)
 - Vitest
+- Helmet
+- JWT
 - Git e GitHub
 
 ## Principais funcionalidades
@@ -67,6 +69,20 @@ Entre as validações implementadas estão:
 - Verificação da existência de registros relacionados.
 - Tratamento de situações de conflito e registros inexistentes.
 - Prevenção de solicitações duplicadas para o mesmo usuário e objeto, com retorno HTTP 409 em caso de conflito.
+
+## Segurança da API
+
+A API possui medidas de segurança para proteger as requisições e os dados da aplicação, incluindo:
+
+- **Helmet:** configuração de cabeçalhos HTTP de segurança.
+- **CORS:** controle das origens autorizadas a acessar a API.
+- **JWT:** autenticação com chave secreta configurada por variável de ambiente.
+- **Validação de dados:** utilização do `ValidationPipe` para validar as informações recebidas.
+- **Tratamento de exceções:** filtro global para evitar a exposição de detalhes internos e rastreamentos de erros nas respostas.
+- **Configuração do banco de dados:** sincronização automática de entidades desativada.
+- **Logs:** desativação dos logs de consultas SQL em produção.
+
+As configurações, variáveis de ambiente e instruções de segurança estão documentadas no [README do backend](backend/README.md).
 
 ## Gerenciamento de devoluções
 
@@ -133,41 +149,41 @@ O seed deve ser executado após as migrations e somente uma vez em um banco vazi
 
 1. Acesse a pasta do backend:
 
-   ```bash
-   cd backend
-   ```
+```bash
+cd backend
+```
 
 2. Instale as dependências:
 
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-3. Configure as variáveis de ambiente de conexão com PostgreSQL no arquivo `.env`, conforme a configuração do projeto.
+3. Crie o arquivo `.env` com base no `.env.example` e configure as variáveis necessárias para a conexão com PostgreSQL, autenticação JWT e configuração do CORS.
 
 4. Inicie o PostgreSQL e confirme que o banco está acessível.
 
 5. Execute as migrations pendentes:
 
-   ```bash
-   npm run migration:run
-   ```
+```bash
+npm run migration:run
+```
 
 6. Insira os dados de exemplo:
 
-   ```bash
-   npm run seed
-   ```
+```bash
+npm run seed
+```
 
 7. Inicie a aplicação:
 
-   ```bash
-   npm run start:dev
-   ```
+```bash
+npm run start:dev
+```
 
-A aplicação ficará disponível em:
+A API ficará disponível em:
 
-[http://localhost:3000](http://localhost:3000)
+http://localhost:3000
 
 **Observação:** a execução das migrations depende de uma conexão válida com PostgreSQL e de um banco vazio compatível com a estrutura atual.
 
@@ -189,20 +205,12 @@ npm run build
 
 ### Resultados obtidos
 
-Na execução de 25/10/2026, realizada durante as correções de consistência das devoluções, foram obtidos os seguintes resultados:
+Na execução de 29/11/2026, foram obtidos os seguintes resultados:
 
-| Arquivo | Testes aprovados |
-|---|---:|
-| devolucao.service.spec.ts | 5 |
-| gerenciamento.service.spec.ts | 5 |
-| gerenciamento.controller.spec.ts | 3 |
-| objetos.controller.spec.ts | 1 |
-| app.controller.spec.ts | 1 |
-| **Total** | **15** |
-
-**Resultado:** 15 testes aprovados, nenhuma falha.
-
-A compilação do projeto também foi concluída com sucesso.
+- 20 arquivos de teste aprovados.
+- 117 testes aprovados.
+- Nenhuma falha.
+- Compilação concluída com sucesso.
 
 Para consultar o histórico de verificações, consulte o arquivo `TESTES.md`.
 

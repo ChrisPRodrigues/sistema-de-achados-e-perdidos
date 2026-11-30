@@ -34,7 +34,7 @@ import { AuthModule } from './auth/auth.module.js';
             : false,
         autoLoadEntities: true,
         synchronize: false,
-        logging: ['query'],
+        logging: process.env.NODE_ENV === 'production' ? false : ['error', 'warn'],
       }),
     }),
     ObjetosModule,
