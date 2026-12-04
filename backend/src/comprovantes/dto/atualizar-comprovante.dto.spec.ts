@@ -45,6 +45,80 @@ describe('AtualizarComprovanteDto', () => {
       forbidNonWhitelisted: true,
     });
 
-    expect(erros.some((erro) => erro.property === 'id')).toBe(true);
+    expect(
+      erros.some((erro) => erro.property === 'id'),
+    ).toBe(true);
+  });
+
+  it('deve rejeitar objetoId nulo', async () => {
+    const dto = plainToInstance(AtualizarComprovanteDto, {
+      objetoId: null,
+    });
+
+    const erros = await validate(dto);
+
+    expect(
+      erros.some((erro) => erro.property === 'objetoId'),
+    ).toBe(true);
+  });
+
+  it('deve rejeitar descrição nula', async () => {
+    const dto = plainToInstance(AtualizarComprovanteDto, {
+      descricao: null,
+    });
+
+    const erros = await validate(dto);
+
+    expect(
+      erros.some((erro) => erro.property === 'descricao'),
+    ).toBe(true);
+  });
+
+  it('deve rejeitar dataRegistro nula', async () => {
+    const dto = plainToInstance(AtualizarComprovanteDto, {
+      dataRegistro: null,
+    });
+
+    const erros = await validate(dto);
+
+    expect(
+      erros.some((erro) => erro.property === 'dataRegistro'),
+    ).toBe(true);
+  });
+
+  it('deve permitir campos omitidos', async () => {
+    const dto = plainToInstance(
+      AtualizarComprovanteDto,
+      {},
+    );
+
+    const erros = await validate(dto);
+
+    expect(erros).toHaveLength(0);
+  });
+
+  it('deve rejeitar descrição contendo apenas espaços', async () => {
+    const dto = plainToInstance(AtualizarComprovanteDto, {
+      descricao: '   ',
+    });
+
+    const erros = await validate(dto);
+
+    expect(
+      erros.some((erro) => erro.property === 'descricao'),
+    ).toBe(true);
+  });
+
+  it('deve aceitar todos os campos válidos', async () => {
+    const dto = plainToInstance(AtualizarComprovanteDto, {
+      objetoId: '550e8400-e29b-41d4-a716-446655440000',
+      descricao: 'Comprovante atualizado',
+      dataRegistro: '2026-12-04T12:00:00.000Z',
+    });
+
+    const erros = await validate(dto);
+
+    expect(erros).toHaveLength(0);
+    expect(dto.dataRegistro).toBeInstanceOf(Date);
   });
 });

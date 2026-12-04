@@ -33,41 +33,49 @@ export class ComprovanteController {
   }
 
   @Get()
-  listar(): ComprovanteRespostaDto[] {
-    return this.comprovanteService.listar().map((comprovante) =>
+  async listar(): Promise<ComprovanteRespostaDto[]> {
+    const comprovantes = await this.comprovanteService.listar();
+
+    return comprovantes.map((comprovante) =>
       this.paraResposta(comprovante),
     );
   }
 
   @Get(':id')
-  buscarPorId(
+  async buscarPorId(
     @Param('id', ParseUUIDPipe) id: string,
-  ): ComprovanteRespostaDto {
-    const comprovante = this.comprovanteService.buscarPorId(id);
+  ): Promise<ComprovanteRespostaDto> {
+    const comprovante =
+      await this.comprovanteService.buscarPorId(id);
+
     return this.paraResposta(comprovante);
   }
 
   @Post()
-  adicionar(
+  async adicionar(
     @Body() dados: CriarComprovanteDto,
-  ): ComprovanteRespostaDto {
-    const comprovante = this.comprovanteService.adicionar(dados);
+  ): Promise<ComprovanteRespostaDto> {
+    const comprovante =
+      await this.comprovanteService.adicionar(dados);
+
     return this.paraResposta(comprovante);
   }
 
   @Patch(':id')
-  atualizar(
+  async atualizar(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dados: AtualizarComprovanteDto,
-  ): ComprovanteRespostaDto {
-    const comprovante = this.comprovanteService.atualizar(id, dados);
+  ): Promise<ComprovanteRespostaDto> {
+    const comprovante =
+      await this.comprovanteService.atualizar(id, dados);
+
     return this.paraResposta(comprovante);
   }
 
   @Delete(':id')
-  remover(
+  async remover(
     @Param('id', ParseUUIDPipe) id: string,
-  ): void {
-    return this.comprovanteService.remover(id);
+  ): Promise<void> {
+    await this.comprovanteService.remover(id);
   }
 }

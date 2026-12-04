@@ -1,25 +1,26 @@
-import { Type } from 'class-transformer';
 import {
-  IsDate,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
   IsUUID,
+  IsString,
+  IsNotEmpty,
+  IsDate,
   Matches,
+  ValidateIf,
 } from 'class-validator';
 
+import { Type } from 'class-transformer';
+
 export class AtualizarComprovanteDto {
-  @IsOptional()
+  @ValidateIf((_, valor) => valor !== undefined)
   @IsUUID()
   objetoId?: string;
 
-  @IsOptional()
+  @ValidateIf((_, valor) => valor !== undefined)
   @IsString()
   @IsNotEmpty()
   @Matches(/\S/)
   descricao?: string;
 
-  @IsOptional()
+  @ValidateIf((_, valor) => valor !== undefined)
   @Type(() => Date)
   @IsDate()
   dataRegistro?: Date;

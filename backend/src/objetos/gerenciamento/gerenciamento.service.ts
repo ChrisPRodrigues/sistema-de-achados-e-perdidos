@@ -165,12 +165,7 @@ export class GerenciamentoService {
     }
 
     const possuiComprovante =
-      this.comprovanteService
-        .listar()
-        .some(
-          (comprovante) =>
-            comprovante.objetoId === id,
-        );
+      await this.comprovanteService.existePorObjeto(id);
 
     if (possuiComprovante) {
       throw new ConflictException(
@@ -179,12 +174,7 @@ export class GerenciamentoService {
     }
 
     const possuiHistorico =
-      this.historicoService
-        .listar()
-        .some(
-          (historico) =>
-            historico.objetoId === id,
-        );
+      await this.historicoService.existePorObjeto(id);
 
     if (possuiHistorico) {
       throw new ConflictException(

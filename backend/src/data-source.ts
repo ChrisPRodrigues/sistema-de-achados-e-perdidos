@@ -1,4 +1,3 @@
-
 import 'reflect-metadata';
 import 'dotenv/config';
 import { DataSource } from 'typeorm';
@@ -9,6 +8,8 @@ import { LocalEntity } from './locais/entities/local.entity.js';
 import { ObjetoEntity } from './objetos/entities/objeto.entity.js';
 import { DevolucaoEntity } from './devolucoes/entities/devolucao.entity.js';
 import { SolicitacaoEntity } from './solicitacoes/entities/solicitacao.entity.js';
+import { ComprovanteEntity } from './comprovantes/entities/comprovante.entity.js';
+import { HistoricoEntity } from './historicos/entities/historico.entity.js';
 
 export default new DataSource({
   type: 'postgres',
@@ -30,6 +31,8 @@ export default new DataSource({
     ObjetoEntity,
     DevolucaoEntity,
     SolicitacaoEntity,
+    ComprovanteEntity,
+    HistoricoEntity,
   ],
 
   migrations: ['src/migrations/*.ts'],

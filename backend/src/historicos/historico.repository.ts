@@ -1,58 +1,141 @@
-import { Injectable } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import {
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
 import type { Historico } from './historico.interface.js';
+import { HistoricoEntity } from './entities/historico.entity.js';
+import { ObjetoEntity } from '../objetos/entities/objeto.entity.js';
 
 @Injectable()
 export class HistoricoRepository {
-  private historicos: Historico[] = [];
+  constructor(
+    @InjectRepository(HistoricoEntity)
+    private readonly historicos: Repository<HistoricoEntity>,
 
-  listar(): Historico[] {
-    return this.historicos;
+    @InjectRepository(ObjetoEntity)
+    private readonly objetos: Repository<ObjetoEntity>,
+  ) {}
+
+  private converter(entidade: HistoricoEntity): Historico {
+    return {
+      id: entidade.id,
+      objetoId: entidade.objeto.id,
+      acao: entidade.acao,
+      data: entidade.data,
+      observacao: entidade.observacao ?? undefined,
+    };
   }
 
-  buscarPorId(id: string): Historico | undefined {
-    return this.historicos.find(
-      (historico) => historico.id === id,
+  private async buscarObjeto(id: string): Promise<ObjetoEntity> {
+    const objeto = await this.objetos.findOneBy({ id });
+
+    if (!objeto) {
+      throw new NotFoundException('Objeto não encontrado.');
+    }
+
+    return objeto;
+  }
+
+  async listar(): Promise<Historico[]> {
+    const registros = await this.historicos.find({
+      relations: {
+        objeto: true,
+      },
+      order: {
+        data: 'DESC',
+      },
+    });
+
+    return registros.map((registro) =>
+      this.converter(registro),
     );
   }
 
-  adicionar(historico: Omit<Historico, 'id'>): Historico {
-    const novoHistorico: Historico = {
-      id: randomUUID(),
-      ...historico,
-    };
+  async buscarPorId(
+    id: string,
+  ): Promise<Historico | undefined> {
+    const registro = await this.historicos.findOne({
+      where: { id },
+      relations: {
+        objeto: true,
+      },
+    });
 
-    this.historicos.push(novoHistorico);
-
-    return novoHistorico;
+    return registro
+      ? this.converter(registro)
+      : undefined;
   }
 
-  atualizar(
+  async adicionar(
+    dados: Omit<Historico, 'id'>,
+  ): Promise<Historico> {
+    const objeto = await this.buscarObjeto(dados.objetoId);
+
+    const historico = this.historicos.create({
+      objeto,
+      acao: dados.acao,
+      data: dados.data,
+      observacao: dados.observacao ?? null,
+    });
+
+    const salvo = await this.historicos.save(historico);
+
+    return this.converter(salvo);
+  }
+
+  async atualizar(
     id: string,
     dados: Partial<Omit<Historico, 'id'>>,
-  ): Historico | undefined {
-    const historico = this.buscarPorId(id);
+  ): Promise<Historico | undefined> {
+    const historico = await this.historicos.findOne({
+      where: { id },
+      relations: {
+        objeto: true,
+      },
+    });
 
     if (!historico) {
       return undefined;
     }
 
-    Object.assign(historico, dados);
-
-    return historico;
-  }
-
-  remover(id: string): boolean {
-    const indice = this.historicos.findIndex(
-      (historico) => historico.id === id,
-    );
-
-    if (indice === -1) {
-      return false;
+    if (dados.objetoId !== undefined) {
+      historico.objeto = await this.buscarObjeto(dados.objetoId);
     }
 
-    this.historicos.splice(indice, 1);
+    if (dados.acao !== undefined) {
+      historico.acao = dados.acao;
+    }
 
-    return true;
+    if (dados.data !== undefined) {
+      historico.data = dados.data;
+    }
+
+    if (dados.observacao !== undefined) {
+      historico.observacao = dados.observacao;
+    }
+
+    const atualizado = await this.historicos.save(historico);
+
+    return this.converter(atualizado);
+  }
+
+  async remover(id: string): Promise<boolean> {
+    const resultado = await this.historicos.delete(id);
+
+    return (resultado.affected ?? 0) > 0;
+  }
+
+  async existePorObjeto(objetoId: string): Promise<boolean> {
+    return this.historicos.exists({
+      where: {
+        objeto: {
+          id: objetoId,
+        },
+      },
+    });
   }
 }
