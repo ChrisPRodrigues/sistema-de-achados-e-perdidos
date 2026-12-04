@@ -55,7 +55,7 @@ describe('GerenciamentoService', () => {
   };
 
   const historicoService = {
-    listar: vi.fn(),
+    existePorObjeto: vi.fn(),
   };
 
   const objeto = {
@@ -89,7 +89,7 @@ describe('GerenciamentoService', () => {
     });
 
     comprovanteService.existePorObjeto.mockResolvedValue(false);
-    historicoService.listar.mockReturnValue([]);
+    historicoService.existePorObjeto.mockResolvedValue(false);
 
     service = new GerenciamentoService(
       objetosRepository as any,
@@ -215,18 +215,22 @@ describe('GerenciamentoService', () => {
       service.remover('objeto-1', docente),
     ).rejects.toThrow(ConflictException);
 
+    expect(comprovanteService.existePorObjeto)
+      .toHaveBeenCalledWith('objeto-1');
+
     expect(objetosRepository.delete)
       .not.toHaveBeenCalled();
   });
 
   it('não deve excluir objeto que possui histórico', async () => {
-    historicoService.listar.mockReturnValue([
-      { id: 'historico-1', objetoId: 'objeto-1' },
-    ]);
+    historicoService.existePorObjeto.mockResolvedValue(true);
 
     await expect(
       service.remover('objeto-1', docente),
     ).rejects.toThrow(ConflictException);
+
+    expect(historicoService.existePorObjeto)
+      .toHaveBeenCalledWith('objeto-1');
 
     expect(objetosRepository.delete)
       .not.toHaveBeenCalled();

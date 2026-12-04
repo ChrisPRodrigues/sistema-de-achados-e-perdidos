@@ -11,6 +11,8 @@ import {
 
 import type { Historico } from './historico.interface.js';
 import { HistoricoService } from './historico.service.js';
+import { CriarHistoricoDto } from './dto/criar-historico.dto.js';
+import { AtualizarHistoricoDto } from './dto/atualizar-historico.dto.js';
 
 @Controller('historicos')
 export class HistoricoController {
@@ -19,36 +21,36 @@ export class HistoricoController {
   ) {}
 
   @Get()
-  listar(): Historico[] {
+  async listar(): Promise<Historico[]> {
     return this.historicoService.listar();
   }
 
   @Get(':id')
-  buscarPorId(
+  async buscarPorId(
     @Param('id', ParseUUIDPipe) id: string,
-  ): Historico {
+  ): Promise<Historico> {
     return this.historicoService.buscarPorId(id);
   }
 
   @Post()
-  adicionar(
-    @Body() dados: Omit<Historico, 'id'>,
-  ): Historico {
+  async adicionar(
+    @Body() dados: CriarHistoricoDto,
+  ): Promise<Historico> {
     return this.historicoService.adicionar(dados);
   }
 
   @Patch(':id')
-  atualizar(
+  async atualizar(
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() dados: Partial<Omit<Historico, 'id'>>,
-  ): Historico {
+    @Body() dados: AtualizarHistoricoDto,
+  ): Promise<Historico> {
     return this.historicoService.atualizar(id, dados);
   }
 
   @Delete(':id')
-  remover(
+  async remover(
     @Param('id', ParseUUIDPipe) id: string,
-  ): void {
-    return this.historicoService.remover(id);
+  ): Promise<void> {
+    await this.historicoService.remover(id);
   }
 }

@@ -174,12 +174,7 @@ export class GerenciamentoService {
     }
 
     const possuiHistorico =
-      this.historicoService
-        .listar()
-        .some(
-          (historico) =>
-            historico.objetoId === id,
-        );
+      await this.historicoService.existePorObjeto(id);
 
     if (possuiHistorico) {
       throw new ConflictException(
