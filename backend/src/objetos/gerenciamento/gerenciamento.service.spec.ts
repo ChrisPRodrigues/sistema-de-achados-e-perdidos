@@ -51,7 +51,7 @@ describe('GerenciamentoService', () => {
   };
 
   const comprovanteService = {
-    listar: vi.fn(),
+    existePorObjeto: vi.fn(),
   };
 
   const historicoService = {
@@ -88,7 +88,7 @@ describe('GerenciamentoService', () => {
       usuarioId: docente.sub,
     });
 
-    comprovanteService.listar.mockReturnValue([]);
+    comprovanteService.existePorObjeto.mockResolvedValue(false);
     historicoService.listar.mockReturnValue([]);
 
     service = new GerenciamentoService(
@@ -209,9 +209,7 @@ describe('GerenciamentoService', () => {
   });
 
   it('não deve excluir objeto que possui comprovante', async () => {
-    comprovanteService.listar.mockReturnValue([
-      { id: 'comprovante-1', objetoId: 'objeto-1' },
-    ]);
+    comprovanteService.existePorObjeto.mockResolvedValue(true);
 
     await expect(
       service.remover('objeto-1', docente),

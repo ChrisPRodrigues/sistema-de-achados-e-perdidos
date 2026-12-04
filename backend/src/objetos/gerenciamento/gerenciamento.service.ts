@@ -165,12 +165,7 @@ export class GerenciamentoService {
     }
 
     const possuiComprovante =
-      this.comprovanteService
-        .listar()
-        .some(
-          (comprovante) =>
-            comprovante.objetoId === id,
-        );
+      await this.comprovanteService.existePorObjeto(id);
 
     if (possuiComprovante) {
       throw new ConflictException(
