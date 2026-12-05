@@ -7,7 +7,12 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 import type { Comprovante } from './comprovante.interface.js';
 import { ComprovanteService } from './comprovante.service.js';
@@ -16,6 +21,8 @@ import { AtualizarComprovanteDto } from './dto/atualizar-comprovante.dto.js';
 import { ComprovanteRespostaDto } from './dto/comprovante-resposta.dto.js';
 
 @Controller('comprovantes')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('docente')
 export class ComprovanteController {
   constructor(
     private readonly comprovanteService: ComprovanteService,
