@@ -117,6 +117,14 @@ describe('Matriz de acesso das rotas', () => {
   it('deve exigir JWT em todas as rotas de usuários', () => {
     const guards = Reflect.getMetadata(GUARDS_METADATA, UsuariosController);
     expect(guards).toContain(JwtAuthGuard);
+    expect(guards).toContain(RolesGuard);
+
+    expect(
+      Reflect.getMetadata(
+        ROLES_KEY,
+        UsuariosController.prototype.listar,
+      ),
+    ).toEqual(['docente']);
 
     const rotasEsperadas = [
       ['listar', '/', RequestMethod.GET],
@@ -144,7 +152,7 @@ describe('Matriz de acesso das rotas', () => {
       for (const rota of rotas) {
         const roles = Reflect.getMetadata(
           ROLES_KEY,
-          controller.prototype[rota.nome],
+          Reflect.get(controller.prototype, rota.nome)
         );
 
         if (rota.metodo === RequestMethod.GET) {
@@ -170,7 +178,7 @@ describe('Matriz de acesso das rotas', () => {
       for (const rota of rotas) {
         const roles = Reflect.getMetadata(
           ROLES_KEY,
-          controller.prototype[rota.nome],
+          Reflect.get(controller.prototype, rota.nome)
         );
         expect(roles ?? Reflect.getMetadata(ROLES_KEY, controller)).toEqual(['docente']);
       }
