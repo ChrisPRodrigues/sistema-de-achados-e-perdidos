@@ -15,6 +15,7 @@ import { ObjetoRespostaDto } from './dto/objeto-resposta.dto.js';
 import { ListarObjetosQueryDto } from './dto/listar-objetos-query.dto.js';
 import { paraObjetoResposta } from './dto/objeto-resposta.mapper.js';
 import { ListarObjetosService } from './listar-objetos.service.js';
+import { ObjetosPaginadosRespostaDto } from './dto/objetos-paginados-resposta.dto.js';
 
 @ApiTags('Objetos')
 @Controller('objetos')
@@ -45,8 +46,15 @@ export class ObjetosController {
     required: false,
     type: String,
   })
-  @ApiResponse({ status: 200, description: 'Objetos listados com sucesso' })
-  @ApiResponse({ status: 400, description: 'Parâmetros inválidos' })
+  @ApiResponse({ 
+    status: 200,
+    description: 'Objetos listados com sucesso',
+    type: ObjetosPaginadosRespostaDto,
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Parâmetros inválidos'
+  })
 
   @Get()
   async listar(
