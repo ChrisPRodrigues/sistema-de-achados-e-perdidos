@@ -9,6 +9,13 @@ import {
     UseGuards,
 } from '@nestjs/common';
 
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+
 import { CadastroDto } from './dto/cadastro.dto.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -21,12 +28,17 @@ type UsuarioAutenticado = {
     tipo: 'aluno' | 'docente';
 };
 
+@ApiTags('Autenticação')
 @Controller('auth')
 export class AuthController {
     constructor(
         private readonly authService: AuthService,
     ) { }
 
+    @ApiOperation({ summary: 'Realizar login' })
+    @ApiResponse({ status: 200, description: 'Login realizado com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos' })
+    @ApiResponse({ status: 401, description: 'Credenciais inválidas' })
     @Post('login')
     @HttpCode(HttpStatus.OK)
     login(@Body() dados: LoginDto) {
@@ -37,12 +49,19 @@ export class AuthController {
     }
 
 
+    @ApiOperation({ summary: 'Cadastrar novo usuário' })
+    @ApiResponse({ status: 201, description: 'Usuário cadastrado com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos' })
+    @ApiResponse({ status: 409, description: 'Usuário já existe' })
     @Post('cadastro')
     cadastrar(@Body() dados: CadastroDto) {
         return this.authService.cadastrar(dados);
     }
 
-
+    @ApiBearerAuth()
+    @ApiOperation({ summary: 'Consultar usuário autenticado' })
+    @ApiResponse({ status: 200, description: 'Dados do usuário autenticado' })
+    @ApiResponse({ status: 401, description: 'Usuário não autenticado' })
     @Get('me')
     @UseGuards(JwtAuthGuard)
     obterUsuario(
@@ -51,6 +70,11 @@ export class AuthController {
         return requisicao.user;
     }
 
+    @ApiBearerAuth()
+    @ApiOperation({ summary: 'Acessar área exclusiva dos docentes' })
+    @ApiResponse({ status: 200, description: 'Acesso autorizado' })
+    @ApiResponse({ status: 401, description: 'Usuário não autenticado' })
+    @ApiResponse({ status: 403, description: 'Acesso negado ao perfil do usuário' })
     @Get('area-docente')
     @UseGuards(JwtAuthGuard, RolesGuard)
     @Roles('docente')
