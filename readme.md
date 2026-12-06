@@ -270,12 +270,17 @@ npm run build
 
 ### Resultados obtidos
 
-Na execução de 29/11/2026, foram obtidos os seguintes resultados:
+Na execução de 06/12/2026, foram obtidos os seguintes resultados:
 
-- 20 arquivos de teste aprovados.
-- 117 testes aprovados.
+- 28 arquivos de teste aprovados.
+- 211 testes aprovados.
 - Nenhuma falha.
-- Compilação concluída com sucesso.
+- 17 testes de geração do contrato OpenAPI aprovados.
+- 10 testes da matriz de acesso aprovados.
+- 9 testes específicos contra IDOR aprovados.
+- Tempo de execução de 6,02 segundos.
+
+A validação da interface Swagger com a API em execução e conexão real com PostgreSQL permanece pendente.
 
 Para consultar o histórico de verificações, consulte o arquivo `TESTES.md`.
 
