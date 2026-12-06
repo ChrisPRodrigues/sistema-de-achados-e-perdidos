@@ -1,4 +1,3 @@
-
 import {
   IsEmail,
   IsIn,
@@ -8,7 +7,14 @@ import {
   MaxLength,
 } from 'class-validator';
 
+import { ApiProperty } from '@nestjs/swagger';
+
 export class CriarUsuarioDto {
+  @ApiProperty({
+    description: 'Nome completo do usuário',
+    example: 'Maria Silva',
+    maxLength: 150,
+  })
   @IsString()
   @IsNotEmpty()
   @Matches(/\S/, {
@@ -17,10 +23,21 @@ export class CriarUsuarioDto {
   @MaxLength(150)
   nome: string;
 
+  @ApiProperty({
+    description: 'E-mail do usuário',
+    example: 'usuario@example.com',
+    format: 'email',
+    maxLength: 255,
+  })
   @IsEmail()
   @MaxLength(255)
   email: string;
 
+  @ApiProperty({
+    description: 'Perfil do usuário',
+    enum: ['aluno', 'docente'],
+    example: 'aluno',
+  })
   @IsIn(['aluno', 'docente'])
   tipo: 'aluno' | 'docente';
 }
