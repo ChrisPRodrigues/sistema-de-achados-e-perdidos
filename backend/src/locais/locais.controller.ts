@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 
 import {
@@ -18,6 +19,10 @@ import {
   ApiBearerAuth,
   ApiParam,
 } from '@nestjs/swagger';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 import { LocaisService } from './locais.service.js';
 import { LocalEntity } from './entities/local.entity.js';
@@ -32,6 +37,7 @@ import { LocalRespostaDto } from './dto/local-resposta.dto.js';
   description: 'Usuário não autenticado',
 })
 @Controller('locais')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class LocaisController {
   constructor(
     private readonly locaisService: LocaisService,
@@ -95,6 +101,7 @@ export class LocaisController {
   @ApiResponse({ status: 403, description: 'Acesso negado' })
   @ApiResponse({ status: 409, description: 'Local já cadastrado' })
   @Post()
+  @Roles('docente')
   adicionar(
     @Body() dados: CriarLocalDto,
   ): Promise<LocalRespostaDto> {
@@ -118,6 +125,7 @@ export class LocaisController {
   @ApiResponse({ status: 404, description: 'Local não encontrado' })
   @ApiResponse({ status: 409, description: 'Local já cadastrado' })
   @Patch(':id')
+  @Roles('docente')
   atualizar(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dados: AtualizarLocalDto,
@@ -138,6 +146,7 @@ export class LocaisController {
   @ApiResponse({ status: 404, description: 'Local não encontrado' })
   @ApiResponse({ status: 409, description: 'Local associado a objetos' })
   @Delete(':id')
+  @Roles('docente')
   @HttpCode(HttpStatus.NO_CONTENT)
   remover(
     @Param('id', ParseUUIDPipe) id: string,

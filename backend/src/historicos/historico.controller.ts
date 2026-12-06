@@ -7,7 +7,12 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 import type { Historico } from './historico.interface.js';
 import { HistoricoService } from './historico.service.js';
@@ -15,6 +20,8 @@ import { CriarHistoricoDto } from './dto/criar-historico.dto.js';
 import { AtualizarHistoricoDto } from './dto/atualizar-historico.dto.js';
 
 @Controller('historicos')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('docente')
 export class HistoricoController {
   constructor(
     private readonly historicoService: HistoricoService,

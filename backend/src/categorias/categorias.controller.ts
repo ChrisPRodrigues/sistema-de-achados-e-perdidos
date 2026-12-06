@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 
 import {
@@ -24,6 +25,9 @@ import { CriarCategoriaDto } from './dto/criar-categoria.dto.js';
 import { AtualizarCategoriaDto } from './dto/atualizar-categoria.dto.js';
 import { CategoriaEntity } from './entities/categoria.entity.js';
 import { CategoriaRespostaDto } from './dto/categoria-resposta.dto.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @ApiTags('Categorias')
 @ApiBearerAuth()
@@ -32,6 +36,7 @@ import { CategoriaRespostaDto } from './dto/categoria-resposta.dto.js';
   description: 'Usuário não autenticado',
 })
 @Controller('categorias')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class CategoriasController {
   constructor(private readonly categoriasService: CategoriasService) { }
 
@@ -58,6 +63,7 @@ export class CategoriasController {
   @ApiResponse({ status: 403, description: 'Acesso negado' })
   @ApiResponse({ status: 409, description: 'Categoria já cadastrada' })
   @Post()
+  @Roles('docente')
   async criar(
     @Body() dados: CriarCategoriaDto,
   ): Promise<CategoriaRespostaDto> {
@@ -116,6 +122,7 @@ export class CategoriasController {
   @ApiResponse({ status: 404, description: 'Categoria não encontrada' })
   @ApiResponse({ status: 409, description: 'Categoria já cadastrada' })
   @Patch(':id')
+  @Roles('docente')
   async atualizar(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dados: AtualizarCategoriaDto,
@@ -142,6 +149,7 @@ export class CategoriasController {
   description: 'Categoria associada a objetos',
 })
   @Delete(':id')
+  @Roles('docente')
   @HttpCode(HttpStatus.NO_CONTENT)
   async remover(
     @Param('id', ParseUUIDPipe) id: string,

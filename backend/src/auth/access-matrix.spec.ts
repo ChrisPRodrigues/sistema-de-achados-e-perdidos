@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 import { RequestMethod } from '@nestjs/common';
 import {
@@ -11,6 +10,10 @@ import { AuthController } from './auth.controller.js';
 import { SolicitacaoController } from '../solicitacoes/solicitacao.controller.js';
 import { GerenciamentoController } from '../objetos/gerenciamento/gerenciamento.controller.js';
 import { UsuariosController } from '../usuarios/usuarios.controller.js';
+import { CategoriasController } from '../categorias/categorias.controller.js';
+import { LocaisController } from '../locais/locais.controller.js';
+import { ComprovanteController } from '../comprovantes/comprovante.controller.js';
+import { HistoricoController } from '../historicos/historico.controller.js';
 
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 import { RolesGuard } from './guards/roles.guard.js';
@@ -49,72 +52,36 @@ describe('Matriz de acesso das rotas', () => {
   }
 
   it('deve declarar corretamente as rotas públicas de autenticação', () => {
-    verificarRota(
-      AuthController,
-      'login',
-      'login',
-      RequestMethod.POST,
-    );
-
-    verificarRota(
-      AuthController,
-      'cadastrar',
-      'cadastro',
-      RequestMethod.POST,
-    );
+    verificarRota(AuthController, 'login', 'login', RequestMethod.POST);
+    verificarRota(AuthController, 'cadastrar', 'cadastro', RequestMethod.POST);
 
     const rotas = obterRotas(AuthController);
-
-    expect(
-      rotas.find((rota) => rota.nome === 'login')?.guards,
-    ).toHaveLength(0);
-
-    expect(
-      rotas.find((rota) => rota.nome === 'cadastrar')?.guards,
-    ).toHaveLength(0);
+    expect(rotas.find((rota) => rota.nome === 'login')?.guards).toHaveLength(0);
+    expect(rotas.find((rota) => rota.nome === 'cadastrar')?.guards).toHaveLength(0);
   });
 
   it('deve exigir JWT na consulta do usuário autenticado', () => {
-    verificarRota(
-      AuthController,
-      'obterUsuario',
-      'me',
-      RequestMethod.GET,
-    );
-
+    verificarRota(AuthController, 'obterUsuario', 'me', RequestMethod.GET);
     const rota = obterRotas(AuthController).find(
       (item) => item.nome === 'obterUsuario',
     );
-
     expect(rota?.guards).toContain(JwtAuthGuard);
   });
 
   it('deve exigir JWT e perfil docente na área docente', () => {
-    verificarRota(
-      AuthController,
-      'areaDocente',
-      'area-docente',
-      RequestMethod.GET,
-    );
-
+    verificarRota(AuthController, 'areaDocente', 'area-docente', RequestMethod.GET);
     const rota = obterRotas(AuthController).find(
       (item) => item.nome === 'areaDocente',
     );
-
     expect(rota?.guards).toContain(JwtAuthGuard);
     expect(rota?.guards).toContain(RolesGuard);
-
     expect(
       Reflect.getMetadata(ROLES_KEY, AuthController.prototype.areaDocente),
     ).toEqual(['docente']);
   });
 
   it('deve exigir JWT em todas as rotas de solicitações', () => {
-    const guards = Reflect.getMetadata(
-      GUARDS_METADATA,
-      SolicitacaoController,
-    );
-
+    const guards = Reflect.getMetadata(GUARDS_METADATA, SolicitacaoController);
     expect(guards).toContain(JwtAuthGuard);
 
     const rotasEsperadas = [
@@ -126,27 +93,15 @@ describe('Matriz de acesso das rotas', () => {
     ] as const;
 
     for (const [nome, caminho, metodo] of rotasEsperadas) {
-      verificarRota(
-        SolicitacaoController,
-        nome,
-        caminho,
-        metodo,
-      );
+      verificarRota(SolicitacaoController, nome, caminho, metodo);
     }
   });
 
   it('deve restringir o gerenciamento de objetos aos docentes', () => {
-    const guards = Reflect.getMetadata(
-      GUARDS_METADATA,
-      GerenciamentoController,
-    );
-
+    const guards = Reflect.getMetadata(GUARDS_METADATA, GerenciamentoController);
     expect(guards).toContain(JwtAuthGuard);
     expect(guards).toContain(RolesGuard);
-
-    expect(
-      Reflect.getMetadata(ROLES_KEY, GerenciamentoController),
-    ).toEqual(['docente']);
+    expect(Reflect.getMetadata(ROLES_KEY, GerenciamentoController)).toEqual(['docente']);
 
     const rotasEsperadas = [
       ['atualizar', ':id', RequestMethod.PATCH],
@@ -155,21 +110,12 @@ describe('Matriz de acesso das rotas', () => {
     ] as const;
 
     for (const [nome, caminho, metodo] of rotasEsperadas) {
-      verificarRota(
-        GerenciamentoController,
-        nome,
-        caminho,
-        metodo,
-      );
+      verificarRota(GerenciamentoController, nome, caminho, metodo);
     }
   });
 
   it('deve exigir JWT em todas as rotas de usuários', () => {
-    const guards = Reflect.getMetadata(
-      GUARDS_METADATA,
-      UsuariosController,
-    );
-
+    const guards = Reflect.getMetadata(GUARDS_METADATA, UsuariosController);
     expect(guards).toContain(JwtAuthGuard);
 
     const rotasEsperadas = [
@@ -180,12 +126,54 @@ describe('Matriz de acesso das rotas', () => {
     ] as const;
 
     for (const [nome, caminho, metodo] of rotasEsperadas) {
-      verificarRota(
-        UsuariosController,
-        nome,
-        caminho,
-        metodo,
-      );
+      verificarRota(UsuariosController, nome, caminho, metodo);
     }
   });
+
+  // Segurança das rotas de categorias e locais
+  for (const controller of [CategoriasController, LocaisController]) {
+    it(`deve proteger as rotas de ${controller.name}`, () => {
+      const guards = Reflect.getMetadata(GUARDS_METADATA, controller);
+      expect(guards).toContain(JwtAuthGuard);
+      expect(guards).toContain(RolesGuard);
+      expect(Reflect.getMetadata(ROLES_KEY, controller)).toBeUndefined();
+
+      const rotas = obterRotas(controller);
+      expect(rotas.length).toBeGreaterThan(0);
+
+      for (const rota of rotas) {
+        const roles = Reflect.getMetadata(
+          ROLES_KEY,
+          controller.prototype[rota.nome],
+        );
+
+        if (rota.metodo === RequestMethod.GET) {
+          expect(roles).toBeUndefined();
+        } else {
+          expect(roles).toEqual(['docente']);
+        }
+      }
+    });
+  }
+
+  // Segurança das rotas de comprovantes e históricos
+  for (const controller of [ComprovanteController, HistoricoController]) {
+    it(`deve restringir ${controller.name} aos docentes`, () => {
+      const guards = Reflect.getMetadata(GUARDS_METADATA, controller);
+      expect(guards).toContain(JwtAuthGuard);
+      expect(guards).toContain(RolesGuard);
+      expect(Reflect.getMetadata(ROLES_KEY, controller)).toEqual(['docente']);
+
+      const rotas = obterRotas(controller);
+      expect(rotas.length).toBeGreaterThan(0);
+
+      for (const rota of rotas) {
+        const roles = Reflect.getMetadata(
+          ROLES_KEY,
+          controller.prototype[rota.nome],
+        );
+        expect(roles ?? Reflect.getMetadata(ROLES_KEY, controller)).toEqual(['docente']);
+      }
+    });
+  }
 });
