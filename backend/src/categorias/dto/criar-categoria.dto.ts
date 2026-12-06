@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 import {
   IsNotEmpty,
@@ -8,6 +9,11 @@ import {
 } from 'class-validator';
 
 export class CriarCategoriaDto {
+  @ApiProperty({
+    description: 'Nome da categoria',
+    example: 'Eletrônicos',
+    maxLength: 100,
+  })
   @IsString()
   @IsNotEmpty()
   @Matches(/\S/, {
@@ -16,6 +22,12 @@ export class CriarCategoriaDto {
   @MaxLength(100)
   nome: string;
 
+  @ApiPropertyOptional({
+    description: 'Descrição da categoria',
+    example: 'Celulares, carregadores e acessórios',
+    maxLength: 500,
+    nullable: true,
+  })
   @IsOptional()
   @IsString()
   @Matches(/\S/, {
