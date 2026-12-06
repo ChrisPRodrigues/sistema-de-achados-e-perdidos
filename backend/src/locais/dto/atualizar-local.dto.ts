@@ -1,4 +1,3 @@
-
 import {
   IsNotEmpty,
   IsOptional,
@@ -7,7 +6,14 @@ import {
   MaxLength,
 } from 'class-validator';
 
+import { ApiPropertyOptional } from '@nestjs/swagger';
+
 export class AtualizarLocalDto {
+  @ApiPropertyOptional({
+    description: 'Novo nome do local',
+    example: 'Laboratório de 07',
+    maxLength: 150,
+  })
   @IsOptional()
   @IsString()
   @IsNotEmpty()
@@ -17,6 +23,11 @@ export class AtualizarLocalDto {
   @MaxLength(150)
   nome?: string;
 
+  @ApiPropertyOptional({
+    description: 'Descrição do local',
+    example: 'Biblioteca do campus, primeiro andar',
+    maxLength: 500,
+  })
   @IsOptional()
   @IsString()
   @Matches(/\S/, {
