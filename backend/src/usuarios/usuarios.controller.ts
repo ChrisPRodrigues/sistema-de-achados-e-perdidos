@@ -58,7 +58,14 @@ export class UsuariosController {
     };
   }
 
-  @ApiOperation({ summary: 'Listar usuários' })
+  @ApiOperation({
+    summary: 'Listar usuários',
+    description: 'Operação exclusiva para docentes.',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Acesso restrito aos docentes',
+  })
   @ApiResponse({
     status: 200,
     description: 'Usuários listados com sucesso',
@@ -72,11 +79,19 @@ export class UsuariosController {
     return usuarios.map((usuario) => this.paraResposta(usuario));
   }
 
-  @ApiOperation({ summary: 'Buscar usuário por ID' })
+  @ApiOperation({
+    summary: 'Buscar usuário por ID',
+    description:
+    'Alunos podem consultar apenas a própria conta. Docentes podem consultar outros usuários.',
+  })
   @ApiParam({
     name: 'id',
     description: 'UUID do usuário',
     format: 'uuid',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Sem permissão para consultar este usuário',
   })
   @ApiResponse({
     status: 200,
@@ -99,9 +114,18 @@ export class UsuariosController {
 
   @ApiOperation({
     summary: 'Atualizar usuário',
-    description: 'Permite atualizar nome e e-mail, sem alterar o perfil.',
+    description:
+    'Permite atualizar o nome e o e-mail da própria conta, sem alterar o perfil.',
   })
   @ApiParam({ name: 'id', description: 'UUID do usuário', format: 'uuid' })
+  @ApiResponse({
+    status: 403,
+    description: 'Não é permitido atualizar contas de terceiros',
+  })
+  @ApiResponse({
+    status: 409,
+    description: 'E-mail já cadastrado',
+  })
   @ApiResponse({
     status: 200,
     description: 'Usuário atualizado com sucesso',
@@ -109,7 +133,6 @@ export class UsuariosController {
   })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
-  @ApiResponse({ status: 409, description: 'E-mail já cadastrado' })
   @Patch(':id')
   async atualizar(
     @Param('id', ParseUUIDPipe) id: string,
@@ -124,8 +147,15 @@ export class UsuariosController {
     return this.paraResposta(usuarioAtualizado);
   }
 
-  @ApiOperation({ summary: 'Excluir usuário' })
+  @ApiOperation({
+    summary: 'Excluir usuário',
+    description: 'Permite excluir apenas a própria conta.',
+  })
   @ApiParam({ name: 'id', description: 'UUID do usuário', format: 'uuid' })
+  @ApiResponse({
+    status: 403,
+    description: 'Não é permitido excluir contas de terceiros',
+  })
   @ApiResponse({ status: 204, description: 'Usuário excluído com sucesso' })
   @ApiResponse({ status: 400, description: 'UUID inválido' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
