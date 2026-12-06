@@ -16,6 +16,7 @@ O projeto utiliza NestJS no backend, com persistência de dados em PostgreSQL po
 - Vitest
 - Helmet
 - JWT
+- Swagger/OpenAPI
 - Git e GitHub
 
 ## Principais funcionalidades
@@ -32,6 +33,11 @@ O projeto utiliza NestJS no backend, com persistência de dados em PostgreSQL po
 - Paginação na listagem de objetos.
 - Retorno dos dados relacionados de categoria, local e usuário na consulta de objetos.
 - Prevenção de solicitações duplicadas para o mesmo usuário e objeto.
+- Autenticação de usuários utilizando JWT.
+- Controle de acesso baseado nos perfis de aluno e docente.
+- Verificação de propriedade dos recursos.
+- Proteção contra vulnerabilidades de IDOR.
+- Documentação interativa da API utilizando Swagger/OpenAPI.
 
 ## Banco de dados
 
@@ -65,7 +71,7 @@ Entre as validações implementadas estão:
 - Verificação de campos obrigatórios.
 - Validação de formatos e tipos de dados.
 - Rejeição de propriedades não permitidas.
-- Validação de identificadores numéricos.
+- Validação de identificadores UUID.
 - Verificação da existência de registros relacionados.
 - Tratamento de situações de conflito e registros inexistentes.
 - Prevenção de solicitações duplicadas para o mesmo usuário e objeto, com retorno HTTP 409 em caso de conflito.
@@ -81,6 +87,11 @@ A API possui medidas de segurança para proteger as requisições e os dados da 
 - **Tratamento de exceções:** filtro global para evitar a exposição de detalhes internos e rastreamentos de erros nas respostas.
 - **Configuração do banco de dados:** sincronização automática de entidades desativada.
 - **Logs:** desativação dos logs de consultas SQL em produção.
+- **Guards de autenticação:** proteção das rotas por meio do JwtAuthGuard.
+- **Controle de acesso por perfil (RBAC):** utilização do RolesGuard para restringir operações de acordo com o perfil do usuário.
+- **Proteção contra IDOR:** verificação de propriedade nas operações envolvendo usuários e solicitações.
+- **Proteção de recursos:** autenticação obrigatória nas rotas de categorias, locais, comprovantes e históricos.
+- **Matriz de acesso:** testes automatizados para verificar as regras de autenticação e autorização das rotas.
 
 As configurações, variáveis de ambiente e instruções de segurança estão documentadas no [README do backend](backend/README.md).
 
@@ -187,6 +198,60 @@ http://localhost:3000
 
 **Observação:** a execução das migrations depende de uma conexão válida com PostgreSQL e de um banco vazio compatível com a estrutura atual.
 
+## Documentação da API — Swagger/OpenAPI
+
+A API utiliza Swagger para disponibilizar uma documentação interativa dos endpoints, parâmetros, DTOs, códigos de resposta e requisitos de autenticação.
+
+### Acesso à documentação
+
+Com a API em execução na porta padrão 3000, acesse:
+
+- **Swagger UI:** http://localhost:3000/api/docs
+- **Contrato OpenAPI (JSON):** http://localhost:3000/openapi.json
+
+### Autenticação JWT
+
+Para testar endpoints protegidos pelo Swagger:
+
+1. Acesse a rota `POST /auth/login`.
+2. Informe as credenciais de um usuário cadastrado.
+3. Copie o token JWT retornado pela API.
+4. Clique no botão **Authorize**.
+5. Informe o token JWT e confirme a autorização.
+6. Execute os endpoints de acordo com as permissões do usuário autenticado.
+
+### Módulos documentados
+
+- Autenticação;
+- Objetos;
+- Categorias;
+- Locais;
+- Usuários;
+- Solicitações;
+- Comprovantes;
+- Históricos;
+- Devoluções;
+- Sistema.
+
+### Controle de acesso
+
+A API utiliza autenticação JWT, controle de acesso baseado nos perfis de aluno e docente e verificações de propriedade dos recursos.
+
+Os principais códigos de resposta HTTP documentados são:
+
+| Código | Significado |
+|---|---|
+| 200 | Operação realizada com sucesso |
+| 201 | Recurso criado com sucesso |
+| 204 | Operação concluída sem conteúdo |
+| 400 | Dados ou parâmetros inválidos |
+| 401 | Usuário não autenticado |
+| 403 | Acesso não autorizado |
+| 404 | Recurso não encontrado |
+| 409 | Conflito de dados |
+
+A documentação também disponibiliza os esquemas dos DTOs, exemplos de preenchimento, filtros, paginação e restrições de acesso.
+
 ## Testes automatizados
 
 O projeto utiliza Vitest para executar testes automatizados.
@@ -213,6 +278,17 @@ Na execução de 29/11/2026, foram obtidos os seguintes resultados:
 - Compilação concluída com sucesso.
 
 Para consultar o histórico de verificações, consulte o arquivo `TESTES.md`.
+
+## Processo de desenvolvimento
+
+O desenvolvimento é realizado de forma colaborativa utilizando Git e GitHub.
+
+- Utilização de branches específicas para funcionalidades e correções.
+- Commits organizados por responsabilidade.
+- Integração de alterações por meio de Pull Requests.
+- Proteção da branch main contra alterações diretas.
+- Revisão e aprovação das alterações antes da integração.
+- Execução de testes automatizados para validação do código.
 
 ## Instituição
 
