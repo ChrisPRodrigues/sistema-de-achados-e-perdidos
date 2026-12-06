@@ -6,8 +6,14 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CadastroDto {
+  @ApiProperty({
+    description: 'Nome completo do usuário',
+    example: 'Maria Silva',
+    maxLength: 150,
+  })
   @IsString()
   @IsNotEmpty()
   @Matches(/\S/, {
@@ -16,10 +22,22 @@ export class CadastroDto {
   @MaxLength(150)
   nome: string;
 
+  @ApiProperty({
+    description: 'E-mail do usuário',
+    example: 'usuario@example.com',
+    format: 'email',
+    maxLength: 255,
+  })
   @IsEmail()
   @MaxLength(255)
   email: string;
 
+  @ApiProperty({
+    description: 'Senha do usuário',
+    format: 'password',
+    minLength: 8,
+    writeOnly: true,
+  })
   @IsString()
   @MinLength(8)
   senha: string;

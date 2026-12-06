@@ -82,3 +82,65 @@ Foram realizadas as seguintes modificações:
 A compilação do projeto foi concluída com sucesso e os 15 testes automatizados passaram.
 
 Os testes unitários utilizaram simulações das operações do banco de dados. Portanto, ainda será necessária uma verificação de integração com PostgreSQL para comprovar o funcionamento completo das novas correções.
+
+## 6. Validação após as melhorias de segurança e documentação da API
+
+**Branch:** `feat/swagger`
+
+**Data:** 06/12/2026
+
+### Testes automatizados
+
+Comando executado:
+
+`npm test`
+
+**Resultado:** 211 testes aprovados, distribuídos em 28 arquivos, sem nenhuma falha.
+
+| Critério | Resultado |
+|---|---:|
+| Arquivos de teste aprovados | 28/28 |
+| Testes automatizados aprovados | 211/211 |
+| Testes com falha | 0 |
+| Testes da matriz de acesso | 10/10 |
+| Testes específicos contra IDOR | 9/9 |
+| Testes Swagger/OpenAPI | 17/17 |
+| Tempo de execução | 6,02 segundos |
+
+### Segurança e controle de acesso
+
+Foram verificadas as seguintes funcionalidades:
+
+- Autenticação utilizando JWT.
+- Controle de acesso baseado nos perfis de aluno e docente.
+- Proteção das rotas de categorias, locais, comprovantes e históricos.
+- Restrição das operações administrativas aos docentes.
+- Verificação de propriedade das contas de usuários.
+- Proteção contra acesso, atualização e exclusão indevida de contas de terceiros.
+- Validação dos guards e permissões por meio da matriz de acesso.
+
+### Documentação Swagger/OpenAPI
+
+Os testes automatizados verificaram:
+
+- Geração do contrato OpenAPI.
+- Registro dos endpoints dos módulos da API.
+- Geração dos esquemas dos DTOs.
+- Documentação da autenticação JWT.
+- Documentação das respostas HTTP.
+- Documentação das restrições de acesso.
+- Serialização do contrato OpenAPI em JSON.
+
+### Evolução dos testes
+
+| Data | Arquivos aprovados | Testes aprovados |
+|---|---:|---:|
+| 25/10/2026 | 5 | 15 |
+| 29/11/2026 | 20 | 117 |
+| 06/12/2026 | 28 | 211 |
+
+### Validações pendentes
+
+- Execução da API com conexão real ao PostgreSQL.
+- Acesso à interface Swagger em `/api/docs`.
+- Acesso ao contrato OpenAPI

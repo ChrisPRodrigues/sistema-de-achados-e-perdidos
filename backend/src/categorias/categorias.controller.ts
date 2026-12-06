@@ -12,6 +12,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+  ApiParam,
+} from '@nestjs/swagger';
+
 import { CategoriasService } from './categorias.service.js';
 import { CriarCategoriaDto } from './dto/criar-categoria.dto.js';
 import { AtualizarCategoriaDto } from './dto/atualizar-categoria.dto.js';
@@ -21,10 +29,16 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 
+@ApiTags('Categorias')
+@ApiBearerAuth()
+@ApiResponse({
+  status: 401,
+  description: 'Usuário não autenticado',
+})
 @Controller('categorias')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class CategoriasController {
-  constructor(private readonly categoriasService: CategoriasService) {}
+  constructor(private readonly categoriasService: CategoriasService) { }
 
   private paraResposta(
     categoria: CategoriaEntity,
@@ -36,6 +50,18 @@ export class CategoriasController {
     };
   }
 
+  @ApiOperation({
+    summary: 'Cadastrar categoria',
+    description: 'Operação exclusiva para docentes.',
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Categoria cadastrada com sucesso',
+    type: CategoriaRespostaDto,
+  })
+  @ApiResponse({ status: 400, description: 'Dados inválidos' })
+  @ApiResponse({ status: 403, description: 'Acesso negado' })
+  @ApiResponse({ status: 409, description: 'Categoria já cadastrada' })
   @Post()
   @Roles('docente')
   async criar(
@@ -46,6 +72,12 @@ export class CategoriasController {
     return this.paraResposta(novaCategoria);
   }
 
+  @ApiOperation({ summary: 'Listar categorias' })
+  @ApiResponse({
+    status: 200,
+    description: 'Categorias listadas com sucesso',
+    type: [CategoriaRespostaDto],
+  })
   @Get()
   async listar(): Promise<CategoriaRespostaDto[]> {
     const categorias = await this.categoriasService.listar();
@@ -53,6 +85,19 @@ export class CategoriasController {
     return categorias.map((categoria) => this.paraResposta(categoria));
   }
 
+  @ApiOperation({ summary: 'Buscar categoria por ID' })
+  @ApiParam({
+    name: 'id',
+    description: 'UUID da categoria',
+    format: 'uuid',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Categoria localizada',
+    type: CategoriaRespostaDto,
+  })
+  @ApiResponse({ status: 400, description: 'UUID inválido' })
+  @ApiResponse({ status: 404, description: 'Categoria não encontrada' })
   @Get(':id')
   async buscarPorId(
     @Param('id', ParseUUIDPipe) id: string,
@@ -62,6 +107,20 @@ export class CategoriasController {
     return this.paraResposta(categoria);
   }
 
+  @ApiOperation({
+    summary: 'Atualizar categoria',
+    description: 'Operação exclusiva para docentes.',
+  })
+  @ApiParam({ name: 'id', description: 'UUID da categoria', format: 'uuid' })
+  @ApiResponse({
+    status: 200,
+    description: 'Categoria atualizada com sucesso',
+    type: CategoriaRespostaDto,
+  })
+  @ApiResponse({ status: 400, description: 'Dados inválidos' })
+  @ApiResponse({ status: 403, description: 'Acesso negado' })
+  @ApiResponse({ status: 404, description: 'Categoria não encontrada' })
+  @ApiResponse({ status: 409, description: 'Categoria já cadastrada' })
   @Patch(':id')
   @Roles('docente')
   async atualizar(
@@ -76,6 +135,19 @@ export class CategoriasController {
     return this.paraResposta(categoriaAtualizada);
   }
 
+  @ApiOperation({
+  summary: 'Excluir categoria',
+  description: 'Operação exclusiva para docentes.',
+})
+@ApiParam({ name: 'id', description: 'UUID da categoria', format: 'uuid' })
+@ApiResponse({ status: 204, description: 'Categoria excluída com sucesso' })
+@ApiResponse({ status: 400, description: 'UUID inválido' })
+@ApiResponse({ status: 403, description: 'Acesso negado' })
+@ApiResponse({ status: 404, description: 'Categoria não encontrada' })
+@ApiResponse({
+  status: 409,
+  description: 'Categoria associada a objetos',
+})
   @Delete(':id')
   @Roles('docente')
   @HttpCode(HttpStatus.NO_CONTENT)

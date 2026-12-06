@@ -7,7 +7,14 @@ import {
   MaxLength,
 } from 'class-validator';
 
+import { ApiPropertyOptional } from '@nestjs/swagger';
+
 export class AtualizarUsuarioDto {
+  @ApiPropertyOptional({
+    description: 'Novo nome do usuário',
+    example: 'Maria Silva',
+    maxLength: 150,
+  })
   @IsOptional()
   @IsString()
   @IsNotEmpty()
@@ -17,6 +24,12 @@ export class AtualizarUsuarioDto {
   @MaxLength(150)
   nome?: string;
 
+  @ApiPropertyOptional({
+    description: 'Novo e-mail do usuário',
+    example: 'usuario@example.com',
+    format: 'email',
+    maxLength: 255,
+  })
   @IsOptional()
   @IsEmail()
   @MaxLength(255)
