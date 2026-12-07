@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AuthModule } from '../auth/auth.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { ComprovanteController } from './comprovante.controller.js';
@@ -9,6 +10,7 @@ import { ObjetoEntity } from '../objetos/entities/objeto.entity.js';
 
 @Module({
   imports: [
+    AuthModule,
     TypeOrmModule.forFeature([
       ComprovanteEntity,
       ObjetoEntity,
