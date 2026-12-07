@@ -22,6 +22,7 @@ import { LoginDto } from './dto/login.dto.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 import { Roles } from './decorators/roles.decorator.js';
 import { RolesGuard } from './guards/roles.guard.js';
+import { Throttle } from '@nestjs/throttler';
 
 type UsuarioAutenticado = {
     sub: string;
@@ -40,6 +41,12 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Dados inválidos' })
     @ApiResponse({ status: 401, description: 'Credenciais inválidas' })
     @Post('login')
+    @Throttle({
+        default: {
+            limit: 5,
+            ttl: 60_000,
+        },
+    })
     @HttpCode(HttpStatus.OK)
     login(@Body() dados: LoginDto) {
         return this.authService.login(
