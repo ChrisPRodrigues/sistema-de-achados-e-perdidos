@@ -116,7 +116,7 @@ As principais melhorias implementadas foram:
 - Restrição das atualizações de devoluções ao campo `observacao`.
 - Restauração do status do objeto para `encontrado` quando uma devolução é excluída.
 
-As correções foram implementadas e verificadas por testes unitários. A execução completa com PostgreSQL ainda precisa ser validada.
+As correções foram implementadas e verificadas por testes unitários. A integração da API com PostgreSQL foi validada em produção, mas ainda não foram realizados testes específicos de todas as operações de devolução no ambiente de produção.
 
 ## Solicitações
 
@@ -149,7 +149,7 @@ Para executar o seed:
 npm run seed
 ```
 
-O seed deve ser executado após as migrations e somente uma vez em um banco vazio, pois utiliza identificadores fixos.
+O seed deve ser executado somente quando necessário, após as migrations e em um banco de desenvolvimento vazio, pois utiliza identificadores fixos. Não deve ser executado em produção.
 
 ## Como executar o projeto
 
@@ -197,7 +197,7 @@ npm ci
 npm run migration:run
 ```
 
-5. Para inserir os dados de exemplo:
+5. Para inserir os dados de exemplo, se necessário e em um banco vazio:
 
 ```bash
 npm run seed
@@ -246,7 +246,7 @@ npm ci
 npm run migration:run
 ```
 
-6. Insira os dados de exemplo, se necessário:
+6. Insira os dados de exemplo, se necessário e em um banco vazio:
 
 ```bash
 npm run seed
@@ -344,9 +344,27 @@ Na execução de 06/12/2026, foram obtidos os seguintes resultados:
 - 9 testes específicos contra IDOR aprovados.
 - Tempo de execução de 6,02 segundos.
 
-A validação da interface Swagger com a API em execução e conexão real com PostgreSQL permanece pendente.
+A validação da interface Swagger com a API em execução permanece pendente.
 
 Para consultar o histórico de verificações, consulte o arquivo `TESTES.md`.
+
+## Implantação em produção
+
+A API foi implantada no Render, utilizando um banco de dados PostgreSQL hospedado no Neon.
+
+- **Hospedagem da API:** Render.
+- **Banco de dados:** PostgreSQL no Neon.
+- **Endpoint de verificação:** https://sistema-de-achados-e-perdidos.onrender.com/health
+
+### Validações realizadas
+
+- 11 migrations executadas com sucesso no Neon.
+- Cadastro de usuário pela API em produção.
+- Login e geração de token JWT.
+- Consulta autenticada das categorias.
+- Verificação do funcionamento da API pelo endpoint `/health`.
+
+As credenciais e variáveis de ambiente são configuradas diretamente no serviço de hospedagem e não devem ser publicadas no repositório.
 
 ## Processo de desenvolvimento
 
