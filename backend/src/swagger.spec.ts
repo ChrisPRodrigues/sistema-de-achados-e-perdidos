@@ -1,6 +1,8 @@
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { DataSource } from 'typeorm';
 import {
     DocumentBuilder,
     SwaggerModule,
@@ -68,6 +70,12 @@ describe('Documentação Swagger/OpenAPI', () => {
             ],
             providers: [
                 AppService,
+                {
+                    provide: DataSource,
+                    useValue: {
+                        query: async () => [{ '?column?': 1 }],
+                    },
+                },
                 { provide: UsuariosService, useValue: {} },
                 { provide: LocaisService, useValue: {} },
                 { provide: CategoriasService, useValue: {} },
@@ -126,6 +134,16 @@ describe('Documentação Swagger/OpenAPI', () => {
         expect(documento.paths['/']?.get).toBeDefined();
     });
 
+    it('deve documentar a rota de verificação de disponibilidade', () => {
+        expect(documento.paths['/health']?.get).toBeDefined();
+        expect(
+            documento.paths['/health']?.get?.responses?.['200'],
+        ).toBeDefined();
+        expect(
+            documento.paths['/health']?.get?.responses?.['503'],
+        ).toBeDefined();
+    });
+
     it('deve documentar as rotas de usuários', () => {
         expect(documento.paths['/usuarios']?.get).toBeDefined();
         expect(documento.paths['/usuarios/{id}']?.get).toBeDefined();
@@ -177,6 +195,7 @@ describe('Documentação Swagger/OpenAPI', () => {
             documento.paths['/usuarios/{id}']?.patch?.responses?.['403'],
         ).toBeDefined();
     });
+
     it('deve documentar as rotas de autenticação', () => {
         expect(documento.paths['/auth/login']?.post).toBeDefined();
         expect(documento.paths['/auth/cadastro']?.post).toBeDefined();
