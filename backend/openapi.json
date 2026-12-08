@@ -1,0 +1,2894 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Retorna uma mensagem simples da aplicação.",
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resposta da aplicação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "example": "Hello World!"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Consultar rota inicial da API",
+        "tags": [
+          "Sistema"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Informa se a aplicação está em funcionamento.",
+        "operationId": "AppController_getHealth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API em funcionamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": "ok",
+                    "message": "API em funcionamento"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Verificar estado da API",
+        "tags": [
+          "Sistema"
+        ]
+      }
+    },
+    "/usuarios": {
+      "get": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "UsuariosController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Usuários listados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar usuários",
+        "tags": [
+          "Usuários"
+        ]
+      }
+    },
+    "/usuarios/{id}": {
+      "get": {
+        "description": "Alunos podem consultar apenas a própria conta. Docentes podem consultar outros usuários.",
+        "operationId": "UsuariosController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do usuário",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuário encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Sem permissão para consultar este usuário"
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar usuário por ID",
+        "tags": [
+          "Usuários"
+        ]
+      },
+      "patch": {
+        "description": "Permite atualizar o nome e o e-mail da própria conta, sem alterar o perfil.",
+        "operationId": "UsuariosController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do usuário",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarUsuarioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Usuário atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Não é permitido atualizar contas de terceiros"
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          },
+          "409": {
+            "description": "E-mail já cadastrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar usuário",
+        "tags": [
+          "Usuários"
+        ]
+      },
+      "delete": {
+        "description": "Permite excluir apenas a própria conta.",
+        "operationId": "UsuariosController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do usuário",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Usuário excluído com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Não é permitido excluir contas de terceiros"
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          },
+          "409": {
+            "description": "Usuário possui objetos ou devoluções vinculados"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir usuário",
+        "tags": [
+          "Usuários"
+        ]
+      }
+    },
+    "/locais": {
+      "get": {
+        "operationId": "LocaisController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Locais listados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocalRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar locais",
+        "tags": [
+          "Locais"
+        ]
+      },
+      "post": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "LocaisController_adicionar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarLocalDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Local cadastrado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "409": {
+            "description": "Local já cadastrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar local",
+        "tags": [
+          "Locais"
+        ]
+      }
+    },
+    "/locais/{id}": {
+      "get": {
+        "operationId": "LocaisController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do local",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "404": {
+            "description": "Local não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar local por ID",
+        "tags": [
+          "Locais"
+        ]
+      },
+      "patch": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "LocaisController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do local",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarLocalDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Local atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "404": {
+            "description": "Local não encontrado"
+          },
+          "409": {
+            "description": "Local já cadastrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar local",
+        "tags": [
+          "Locais"
+        ]
+      },
+      "delete": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "LocaisController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do local",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Local excluído com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "404": {
+            "description": "Local não encontrado"
+          },
+          "409": {
+            "description": "Local associado a objetos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir local",
+        "tags": [
+          "Locais"
+        ]
+      }
+    },
+    "/categorias": {
+      "post": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "CategoriasController_criar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCategoriaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Categoria cadastrada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "409": {
+            "description": "Categoria já cadastrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar categoria",
+        "tags": [
+          "Categorias"
+        ]
+      },
+      "get": {
+        "operationId": "CategoriasController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Categorias listadas com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoriaRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar categorias",
+        "tags": [
+          "Categorias"
+        ]
+      }
+    },
+    "/categorias/{id}": {
+      "get": {
+        "operationId": "CategoriasController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da categoria",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Categoria localizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "404": {
+            "description": "Categoria não encontrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar categoria por ID",
+        "tags": [
+          "Categorias"
+        ]
+      },
+      "patch": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "CategoriasController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da categoria",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarCategoriaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Categoria atualizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "404": {
+            "description": "Categoria não encontrada"
+          },
+          "409": {
+            "description": "Categoria já cadastrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar categoria",
+        "tags": [
+          "Categorias"
+        ]
+      },
+      "delete": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "CategoriasController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da categoria",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Categoria excluída com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "404": {
+            "description": "Categoria não encontrada"
+          },
+          "409": {
+            "description": "Categoria associada a objetos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir categoria",
+        "tags": [
+          "Categorias"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login realizado com sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Credenciais inválidas"
+          }
+        },
+        "summary": "Realizar login",
+        "tags": [
+          "Autenticação"
+        ]
+      }
+    },
+    "/auth/cadastro": {
+      "post": {
+        "operationId": "AuthController_cadastrar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastroDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuário cadastrado com sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "409": {
+            "description": "Usuário já existe"
+          }
+        },
+        "summary": "Cadastrar novo usuário",
+        "tags": [
+          "Autenticação"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_obterUsuario",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Dados do usuário autenticado"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Consultar usuário autenticado",
+        "tags": [
+          "Autenticação"
+        ]
+      }
+    },
+    "/auth/area-docente": {
+      "get": {
+        "operationId": "AuthController_areaDocente",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Acesso autorizado"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso negado ao perfil do usuário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Acessar área exclusiva dos docentes",
+        "tags": [
+          "Autenticação"
+        ]
+      }
+    },
+    "/objetos": {
+      "get": {
+        "description": "Lista objetos com paginação e filtros opcionais.",
+        "operationId": "ObjetosController_listar",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número da página",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Quantidade de registros por página",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "nome",
+            "required": false,
+            "in": "query",
+            "description": "Filtro pelo nome do objeto",
+            "schema": {
+              "maxLength": 150,
+              "example": "Garrafa",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "encontrado",
+                "devolvido"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoriaId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "localId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objetos listados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetosPaginadosRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetros inválidos"
+          }
+        },
+        "summary": "Listar objetos",
+        "tags": [
+          "Objetos"
+        ]
+      },
+      "post": {
+        "operationId": "CadastroController_cadastrar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarObjetoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Objeto cadastrado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar objeto encontrado",
+        "tags": [
+          "Objetos"
+        ]
+      }
+    },
+    "/objetos/{id}": {
+      "get": {
+        "operationId": "CadastroController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador UUID do objeto",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objeto localizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "summary": "Buscar objeto por ID",
+        "tags": [
+          "Objetos"
+        ]
+      },
+      "patch": {
+        "operationId": "GerenciamentoController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do objeto",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarObjetoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Objeto atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso não autorizado"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar objeto",
+        "tags": [
+          "Objetos"
+        ]
+      },
+      "delete": {
+        "operationId": "GerenciamentoController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do objeto",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Objeto excluído com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso não autorizado"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir objeto",
+        "tags": [
+          "Objetos"
+        ]
+      }
+    },
+    "/objetos/{id}/devolucao": {
+      "patch": {
+        "operationId": "GerenciamentoController_devolver",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do objeto",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarDevolucaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Devolução registrada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso não autorizado"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Registrar devolução do objeto",
+        "tags": [
+          "Objetos"
+        ]
+      }
+    },
+    "/solicitacoes": {
+      "get": {
+        "description": "Alunos visualizam apenas suas solicitações. Docentes visualizam todas.",
+        "operationId": "SolicitacaoController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Solicitações listadas com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SolicitacaoRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar solicitações",
+        "tags": [
+          "Solicitações"
+        ]
+      },
+      "post": {
+        "description": "Cria uma solicitação vinculada ao usuário autenticado, com status pendente.",
+        "operationId": "SolicitacaoController_cadastrar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarSolicitacaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Solicitação cadastrada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitacaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "404": {
+            "description": "Usuário ou objeto não encontrado"
+          },
+          "409": {
+            "description": "Solicitação duplicada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar solicitação",
+        "tags": [
+          "Solicitações"
+        ]
+      }
+    },
+    "/solicitacoes/{id}": {
+      "get": {
+        "description": "Permite a consulta pelo proprietário da solicitação ou por docentes.",
+        "operationId": "SolicitacaoController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da solicitação",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Solicitação encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitacaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso não autorizado"
+          },
+          "404": {
+            "description": "Solicitação não encontrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar solicitação por ID",
+        "tags": [
+          "Solicitações"
+        ]
+      },
+      "patch": {
+        "description": "Alunos podem alterar apenas suas solicitações pendentes. Somente docentes podem alterar o status. O objeto só pode ser alterado enquanto a solicitação estiver pendente.",
+        "operationId": "SolicitacaoController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da solicitação",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarSolicitacaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solicitação atualizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitacaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Solicitação ou objeto não encontrado"
+          },
+          "409": {
+            "description": "Solicitação duplicada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar solicitação",
+        "tags": [
+          "Solicitações"
+        ]
+      },
+      "delete": {
+        "description": "Alunos podem excluir apenas suas solicitações pendentes. Docentes podem excluir solicitações de outros usuários.",
+        "operationId": "SolicitacaoController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da solicitação",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Solicitação excluída com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Solicitação não encontrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir solicitação",
+        "tags": [
+          "Solicitações"
+        ]
+      }
+    },
+    "/comprovantes": {
+      "get": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "ComprovanteController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Comprovantes listados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComprovanteRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar comprovantes",
+        "tags": [
+          "Comprovantes"
+        ]
+      },
+      "post": {
+        "operationId": "ComprovanteController_adicionar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarComprovanteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Comprovante cadastrado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprovanteRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar comprovante",
+        "tags": [
+          "Comprovantes"
+        ]
+      }
+    },
+    "/comprovantes/{id}": {
+      "get": {
+        "operationId": "ComprovanteController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do comprovante",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comprovante encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprovanteRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Comprovante não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar comprovante por ID",
+        "tags": [
+          "Comprovantes"
+        ]
+      },
+      "patch": {
+        "operationId": "ComprovanteController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do comprovante",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarComprovanteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Comprovante atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComprovanteRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Comprovante ou objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar comprovante",
+        "tags": [
+          "Comprovantes"
+        ]
+      },
+      "delete": {
+        "operationId": "ComprovanteController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do comprovante",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comprovante excluído com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Comprovante não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir comprovante",
+        "tags": [
+          "Comprovantes"
+        ]
+      }
+    },
+    "/historicos": {
+      "get": {
+        "description": "Operação exclusiva para docentes.",
+        "operationId": "HistoricoController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Históricos listados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoricoRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar históricos",
+        "tags": [
+          "Históricos"
+        ]
+      },
+      "post": {
+        "operationId": "HistoricoController_adicionar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarHistoricoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Histórico cadastrado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cadastrar histórico",
+        "tags": [
+          "Históricos"
+        ]
+      }
+    },
+    "/historicos/{id}": {
+      "get": {
+        "operationId": "HistoricoController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do histórico",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Histórico encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Histórico não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar histórico por ID",
+        "tags": [
+          "Históricos"
+        ]
+      },
+      "patch": {
+        "operationId": "HistoricoController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do histórico",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarHistoricoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Histórico atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Histórico ou objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar histórico",
+        "tags": [
+          "Históricos"
+        ]
+      },
+      "delete": {
+        "operationId": "HistoricoController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID do histórico",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Histórico excluído com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Acesso restrito aos docentes"
+          },
+          "404": {
+            "description": "Histórico não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir histórico",
+        "tags": [
+          "Históricos"
+        ]
+      }
+    },
+    "/devolucoes": {
+      "get": {
+        "description": "Lista as devoluções registradas pelo docente autenticado.",
+        "operationId": "DevolucaoController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Devoluções listadas com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DevolucaoRespostaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar devoluções",
+        "tags": [
+          "Devoluções"
+        ]
+      },
+      "post": {
+        "description": "Registra a devolução e altera o status do objeto para devolvido.",
+        "operationId": "DevolucaoController_adicionar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarDevolucaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Devolução registrada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevolucaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Usuário ou objeto não encontrado"
+          },
+          "409": {
+            "description": "Objeto já devolvido ou com devolução registrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Registrar devolução",
+        "tags": [
+          "Devoluções"
+        ]
+      }
+    },
+    "/devolucoes/{id}": {
+      "get": {
+        "description": "Permite consultar apenas devoluções registradas pelo próprio docente.",
+        "operationId": "DevolucaoController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da devolução",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Devolução encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevolucaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Devolução não encontrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buscar devolução por ID",
+        "tags": [
+          "Devoluções"
+        ]
+      },
+      "patch": {
+        "description": "Permite alterar a observação de uma devolução registrada pelo próprio docente.",
+        "operationId": "DevolucaoController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da devolução",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarDevolucaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Devolução atualizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevolucaoRespostaDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Devolução não encontrada"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar devolução",
+        "tags": [
+          "Devoluções"
+        ]
+      },
+      "delete": {
+        "description": "Exclui uma devolução registrada pelo próprio docente e restaura o status do objeto para encontrado.",
+        "operationId": "DevolucaoController_remover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID da devolução",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Devolução excluída com sucesso"
+          },
+          "400": {
+            "description": "UUID inválido"
+          },
+          "401": {
+            "description": "Usuário não autenticado"
+          },
+          "403": {
+            "description": "Operação não autorizada"
+          },
+          "404": {
+            "description": "Devolução ou objeto não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir devolução",
+        "tags": [
+          "Devoluções"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API de achados e perdidos",
+    "description": "Documentação da API do Sistema de Achados e Perdidos",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "UsuarioRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador do usuário",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome do usuário",
+            "example": "Maria Silva"
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail do usuário",
+            "example": "usuario@example.com",
+            "format": "email"
+          },
+          "tipo": {
+            "type": "string",
+            "description": "Perfil do usuário",
+            "enum": [
+              "aluno",
+              "docente"
+            ],
+            "example": "aluno"
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "email",
+          "tipo"
+        ]
+      },
+      "AtualizarUsuarioDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Novo nome do usuário",
+            "example": "Maria Silva",
+            "maxLength": 150
+          },
+          "email": {
+            "type": "string",
+            "description": "Novo e-mail do usuário",
+            "example": "usuario@example.com",
+            "format": "email",
+            "maxLength": 255
+          }
+        }
+      },
+      "LocalRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome do local"
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "example": "Biblioteca do campus"
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "descricao"
+        ]
+      },
+      "CriarLocalDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Nome do local",
+            "example": "Sala de aula 02",
+            "maxLength": 150
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição do local",
+            "example": "Biblioteca do campus, primeiro andar",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "nome"
+        ]
+      },
+      "AtualizarLocalDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Novo nome do local",
+            "example": "Laboratório de 07",
+            "maxLength": 150
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição do local",
+            "example": "Biblioteca do campus, primeiro andar",
+            "maxLength": 500
+          }
+        }
+      },
+      "CriarCategoriaDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Nome da categoria",
+            "example": "Eletrônicos",
+            "maxLength": 100
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição da categoria",
+            "example": "Celulares, carregadores e acessórios",
+            "maxLength": 500,
+            "nullable": true
+          }
+        },
+        "required": [
+          "nome"
+        ]
+      },
+      "CategoriaRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string",
+            "example": "Eletrônicos"
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "example": "Celulares e acessórios"
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "descricao"
+        ]
+      },
+      "AtualizarCategoriaDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Novo nome da categoria",
+            "example": "Materiais escolares",
+            "maxLength": 100
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Nova descrição da categoria",
+            "example": "Cadernos, livros e canetas",
+            "maxLength": 500,
+            "nullable": true
+          }
+        }
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "E-mail do usuário",
+            "example": "usuario@example.com",
+            "format": "email"
+          },
+          "senha": {
+            "type": "string",
+            "description": "Senha do usuário",
+            "format": "password",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "senha"
+        ]
+      },
+      "CadastroDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Nome completo do usuário",
+            "example": "Maria Silva",
+            "maxLength": 150
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail do usuário",
+            "example": "usuario@example.com",
+            "format": "email",
+            "maxLength": 255
+          },
+          "senha": {
+            "type": "string",
+            "description": "Senha do usuário",
+            "format": "password",
+            "minLength": 8,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "nome",
+          "email",
+          "senha"
+        ]
+      },
+      "ObjetoRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string",
+            "example": "Garrafa de água"
+          },
+          "descricao": {
+            "type": "string",
+            "example": "Garrafa azul de 500 ml"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "localId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "usuarioId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "categoria": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nome": {
+                "type": "string"
+              },
+              "descricao": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "nome",
+              "descricao"
+            ]
+          },
+          "local": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nome": {
+                "type": "string"
+              },
+              "descricao": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "nome",
+              "descricao"
+            ]
+          },
+          "usuario": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nome": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "tipo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "nome",
+              "email",
+              "tipo"
+            ]
+          },
+          "dataEncontrado": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "encontrado",
+              "devolvido"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "descricao",
+          "categoriaId",
+          "localId",
+          "usuarioId",
+          "dataEncontrado",
+          "status"
+        ]
+      },
+      "ObjetosPaginadosRespostaDto": {
+        "type": "object",
+        "properties": {
+          "objetos": {
+            "description": "Lista de objetos encontrados",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjetoRespostaDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Total de registros encontrados",
+            "example": 50
+          },
+          "pagina": {
+            "type": "number",
+            "description": "Página atual",
+            "example": 1
+          },
+          "limite": {
+            "type": "number",
+            "description": "Limite de registros por página",
+            "example": 10
+          },
+          "totalPaginas": {
+            "type": "number",
+            "description": "Total de páginas disponíveis",
+            "example": 5
+          }
+        },
+        "required": [
+          "objetos",
+          "total",
+          "pagina",
+          "limite",
+          "totalPaginas"
+        ]
+      },
+      "CriarObjetoDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "description": "Nome do objeto encontrado",
+            "example": "Garrafa de água",
+            "maxLength": 150
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição do objeto",
+            "example": "Garrafa azul de 500 ml"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "localId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dataEncontrado": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          }
+        },
+        "required": [
+          "nome",
+          "descricao",
+          "categoriaId",
+          "localId",
+          "dataEncontrado"
+        ]
+      },
+      "AtualizarObjetoDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "example": "Garrafa de água",
+            "maxLength": 150
+          },
+          "descricao": {
+            "type": "string",
+            "example": "Garrafa azul de 500 ml"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "localId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dataEncontrado": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          }
+        }
+      },
+      "RegistrarDevolucaoDto": {
+        "type": "object",
+        "properties": {
+          "observacao": {
+            "type": "string",
+            "description": "Observação sobre a devolução",
+            "example": "Objeto entregue ao proprietário",
+            "maxLength": 500
+          }
+        }
+      },
+      "SolicitacaoRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador da solicitação",
+            "format": "uuid"
+          },
+          "usuarioId": {
+            "type": "string",
+            "description": "Identificador do usuário solicitante",
+            "format": "uuid"
+          },
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto solicitado",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status atual da solicitação",
+            "enum": [
+              "pendente",
+              "aprovada",
+              "recusada"
+            ],
+            "example": "pendente"
+          }
+        },
+        "required": [
+          "id",
+          "usuarioId",
+          "objetoId",
+          "status"
+        ]
+      },
+      "CriarSolicitacaoDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto solicitado",
+            "format": "uuid",
+            "example": "11111111-1111-4111-8111-111111111111"
+          }
+        },
+        "required": [
+          "objetoId"
+        ]
+      },
+      "AtualizarSolicitacaoDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do novo objeto. Alteração permitida apenas em solicitações pendentes.",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status da solicitação. Alteração exclusiva para docentes.",
+            "enum": [
+              "pendente",
+              "aprovada",
+              "recusada"
+            ],
+            "example": "aprovada"
+          }
+        }
+      },
+      "ComprovanteRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador do comprovante",
+            "format": "uuid"
+          },
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição do comprovante",
+            "example": "Comprovante de entrega do objeto"
+          },
+          "dataRegistro": {
+            "type": "string",
+            "description": "Data de registro",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "objetoId",
+          "descricao",
+          "dataRegistro"
+        ]
+      },
+      "CriarComprovanteDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid",
+            "example": "11111111-1111-4111-8111-111111111111"
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição do comprovante",
+            "example": "Comprovante de entrega do objeto ao proprietário"
+          },
+          "dataRegistro": {
+            "type": "string",
+            "description": "Data de registro do comprovante",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          }
+        },
+        "required": [
+          "objetoId",
+          "descricao",
+          "dataRegistro"
+        ]
+      },
+      "AtualizarComprovanteDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Nova descrição do comprovante",
+            "example": "Comprovante de entrega atualizado"
+          },
+          "dataRegistro": {
+            "type": "string",
+            "description": "Nova data de registro",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          }
+        }
+      },
+      "HistoricoRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador do histórico",
+            "format": "uuid"
+          },
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid"
+          },
+          "acao": {
+            "type": "string",
+            "description": "Ação registrada",
+            "example": "Objeto devolvido"
+          },
+          "data": {
+            "type": "string",
+            "description": "Data da ação",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          },
+          "observacao": {
+            "type": "string",
+            "description": "Observação adicional",
+            "example": "Objeto entregue ao proprietário"
+          }
+        },
+        "required": [
+          "id",
+          "objetoId",
+          "acao",
+          "data"
+        ]
+      },
+      "CriarHistoricoDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid"
+          },
+          "acao": {
+            "type": "string",
+            "description": "Ação registrada no histórico",
+            "example": "Objeto devolvido"
+          },
+          "data": {
+            "type": "string",
+            "description": "Data da ação registrada",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          },
+          "observacao": {
+            "type": "string",
+            "description": "Observação adicional sobre a ação",
+            "example": "Objeto entregue ao proprietário"
+          }
+        },
+        "required": [
+          "objetoId",
+          "acao",
+          "data"
+        ]
+      },
+      "AtualizarHistoricoDto": {
+        "type": "object",
+        "properties": {
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto vinculado",
+            "format": "uuid"
+          },
+          "acao": {
+            "type": "string",
+            "description": "Nova ação registrada",
+            "example": "Objeto localizado"
+          },
+          "data": {
+            "type": "string",
+            "description": "Nova data da ação",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          },
+          "observacao": {
+            "type": "string",
+            "description": "Nova observação",
+            "example": "Registro atualizado pelo docente"
+          }
+        }
+      },
+      "DevolucaoRespostaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador da devolução",
+            "format": "uuid"
+          },
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto devolvido",
+            "format": "uuid"
+          },
+          "usuarioId": {
+            "type": "string",
+            "description": "Identificador do docente responsável",
+            "format": "uuid"
+          },
+          "dataDevolucao": {
+            "type": "string",
+            "description": "Data de registro da devolução",
+            "format": "date-time",
+            "example": "2026-12-05T14:00:00Z"
+          },
+          "observacao": {
+            "type": "string",
+            "description": "Observação sobre a devolução",
+            "nullable": true,
+            "example": "Objeto entregue ao proprietário"
+          }
+        },
+        "required": [
+          "id",
+          "objetoId",
+          "usuarioId",
+          "dataDevolucao"
+        ]
+      },
+      "CriarDevolucaoDto": {
+        "type": "object",
+        "properties": {
+          "observacao": {
+            "type": "string",
+            "description": "Observação sobre a devolução",
+            "example": "Objeto entregue ao proprietário",
+            "maxLength": 500
+          },
+          "objetoId": {
+            "type": "string",
+            "description": "Identificador do objeto a ser devolvido",
+            "format": "uuid",
+            "example": "11111111-1111-4111-8111-111111111111"
+          }
+        },
+        "required": [
+          "objetoId"
+        ]
+      },
+      "AtualizarDevolucaoDto": {
+        "type": "object",
+        "properties": {
+          "observacao": {
+            "type": "string",
+            "description": "Nova observação sobre a devolução",
+            "example": "Objeto entregue ao proprietário",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

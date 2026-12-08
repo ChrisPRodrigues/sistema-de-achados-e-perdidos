@@ -1,115 +1,21 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import {
-    DocumentBuilder,
-    SwaggerModule,
-    type OpenAPIObject,
-} from '@nestjs/swagger';
-
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-
-import { UsuariosController } from './usuarios/usuarios.controller.js';
-import { UsuariosService } from './usuarios/usuarios.service.js';
-
-import { LocaisController } from './locais/locais.controller.js';
-import { LocaisService } from './locais/locais.service.js';
-
-import { CategoriasController } from './categorias/categorias.controller.js';
-import { CategoriasService } from './categorias/categorias.service.js';
-
-import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
-import { RolesGuard } from './auth/guards/roles.guard.js';
-
-import { AuthController } from './auth/auth.controller.js';
-import { AuthService } from './auth/auth.service.js';
-
-import { ObjetosController } from './objetos/objetos.controller.js';
-import { ListarObjetosService } from './objetos/listar-objetos.service.js';
-
-import { CadastroController } from './objetos/cadastro/cadastro.controller.js';
-import { CadastroService } from './objetos/cadastro/cadastro.service.js';
-
-import { GerenciamentoController } from './objetos/gerenciamento/gerenciamento.controller.js';
-import { GerenciamentoService } from './objetos/gerenciamento/gerenciamento.service.js';
-
-import { SolicitacaoController } from './solicitacoes/solicitacao.controller.js';
-import { SolicitacaoService } from './solicitacoes/solicitacao.service.js';
-
-import { ComprovanteController } from './comprovantes/comprovante.controller.js';
-import { ComprovanteService } from './comprovantes/comprovante.service.js';
-
-import { HistoricoController } from './historicos/historico.controller.js';
-import { HistoricoService } from './historicos/historico.service.js';
-
-import { DevolucaoController } from './devolucoes/devolucao.controller.js';
-import { DevolucaoService } from './devolucoes/devolucao.service.js';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { OpenAPIObject } from '@nestjs/swagger';
+import { gerarDocumentoOpenAPI } from './swagger/swagger-document.js';
 
 describe('Documentação Swagger/OpenAPI', () => {
-    let app: INestApplication;
     let documento: OpenAPIObject;
 
     beforeAll(async () => {
-        const moduleRef = await Test.createTestingModule({
-            controllers: [
-                AppController,
-                UsuariosController,
-                LocaisController,
-                CategoriasController,
-                AuthController,
-                ObjetosController,
-                CadastroController,
-                GerenciamentoController,
-                SolicitacaoController,
-                ComprovanteController,
-                HistoricoController,
-                DevolucaoController,
-            ],
-            providers: [
-                AppService,
-                { provide: UsuariosService, useValue: {} },
-                { provide: LocaisService, useValue: {} },
-                { provide: CategoriasService, useValue: {} },
-                { provide: AuthService, useValue: {} },
-                { provide: ListarObjetosService, useValue: {} },
-                { provide: CadastroService, useValue: {} },
-                { provide: GerenciamentoService, useValue: {} },
-                { provide: SolicitacaoService, useValue: {} },
-                { provide: ComprovanteService, useValue: {} },
-                { provide: HistoricoService, useValue: {} },
-                { provide: DevolucaoService, useValue: {} },
-            ],
-        })
-            .overrideGuard(JwtAuthGuard)
-            .useValue({ canActivate: () => true })
-            .overrideGuard(RolesGuard)
-            .useValue({ canActivate: () => true })
-            .compile();
-
-        app = moduleRef.createNestApplication();
-
-        await app.init();
-
-        const config = new DocumentBuilder()
-            .setTitle('API de Achados e Perdidos')
-            .setDescription('Documentação da API')
-            .setVersion('1.0')
-            .addBearerAuth()
-            .build();
-
-        documento = SwaggerModule.createDocument(app, config);
-    });
-
-    afterAll(async () => {
-        await app?.close();
+        documento = await gerarDocumentoOpenAPI();
     });
 
     it('deve gerar um documento OpenAPI válido estruturalmente', () => {
         expect(documento.openapi).toBeDefined();
+
         expect(documento.info.title).toBe(
-            'API de Achados e Perdidos',
+            'API de achados e perdidos',
         );
+
         expect(documento.paths).toBeDefined();
     });
 
@@ -177,6 +83,7 @@ describe('Documentação Swagger/OpenAPI', () => {
             documento.paths['/usuarios/{id}']?.patch?.responses?.['403'],
         ).toBeDefined();
     });
+
     it('deve documentar as rotas de autenticação', () => {
         expect(documento.paths['/auth/login']?.post).toBeDefined();
         expect(documento.paths['/auth/cadastro']?.post).toBeDefined();
@@ -222,6 +129,7 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve documentar os DTOs dos demais módulos', () => {
         const schemas = documento.components?.schemas;
+
         const dtosEsperados = [
             'LoginDto',
             'CadastroDto',
