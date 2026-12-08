@@ -28,4 +28,26 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  @ApiOperation({
+    summary: 'Verificar estado da API',
+    description: 'Informa se a aplicação está em funcionamento.',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'API em funcionamento',
+    schema: {
+      example: {
+        status: 'ok',
+        message: 'API em funcionamento',
+      },
+    },
+  })
+  @Get('health')
+  getHealth() {
+    return {
+      status: 'ok',
+      message: 'API em funcionamento',
+    };
+  }
 }

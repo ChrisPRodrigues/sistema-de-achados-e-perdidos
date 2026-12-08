@@ -1,3 +1,4 @@
+
 # Sistema de Achados e Perdidos — IFPE
 
 ## Sobre o projeto
@@ -12,7 +13,7 @@ O projeto utiliza NestJS no backend, com persistência de dados em PostgreSQL po
 - TypeScript
 - PostgreSQL
 - TypeORM
-- Docker (opcional)
+- Docker Compose
 - Vitest
 - Helmet
 - JWT
@@ -51,10 +52,12 @@ As principais entidades do MVP são:
 - Usuário
 - Devolução
 - Solicitação
+- Comprovante
+- Histórico
 
 As entidades possuem relacionamentos definidos para garantir a integridade referencial dos registros.
 
-A integração de solicitações ao banco de dados foi implementada por meio da entidade Solicitação, que relaciona usuários e objetos. Comprovantes e históricos permanecem para etapas futuras.
+A integração de solicitações, comprovantes e históricos ao banco de dados é realizada por meio de entidades e migrations do TypeORM.
 
 As migrations são utilizadas para controlar as alterações na estrutura do banco de dados, com `synchronize: false`.
 
@@ -152,11 +155,74 @@ O seed deve ser executado após as migrations e somente uma vez em um banco vazi
 
 ### Pré-requisitos
 
-- Node.js e npm.
-- PostgreSQL acessível, local ou remotamente.
-- Docker Desktop (opcional, caso o PostgreSQL seja executado em container).
+- Node.js e npm (para execução local).
+- Docker Desktop (para execução com Docker Compose).
+- Git.
 
-### Instalação
+### Opção 1: Execução com Docker Compose
+
+1. Na raiz do projeto, crie o arquivo de ambiente:
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+2. Abra `backend/.env` e configure as variáveis necessárias. Para a configuração atual do Docker Compose, utilize:
+
+```env
+JWT_SECRET=SUA_CHAVE_ALEATORIA_COM_PELO_MENOS_32_CARACTERES
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+DB_DATABASE=achados_perdidos
+DB_SSL=false
+```
+
+Substitua o valor de `JWT_SECRET` por uma chave aleatória com pelo menos 32 caracteres.
+
+3. Inicie os containers na raiz do projeto:
+
+```bash
+docker compose up --build -d
+```
+
+O Docker Compose iniciará o PostgreSQL e a API.
+
+4. Acesse a pasta do backend, instale as dependências e execute as migrations:
+
+```bash
+cd backend
+npm ci
+npm run migration:run
+```
+
+5. Para inserir os dados de exemplo:
+
+```bash
+npm run seed
+```
+
+6. Volte para a pasta principal do projeto:
+
+```bash
+cd ..
+```
+
+7. Acesse a API:
+
+- **API:** http://localhost:3000
+- **Health:** http://localhost:3000/health
+- **Swagger:** http://localhost:3000/api/docs
+- **OpenAPI:** http://localhost:3000/openapi.json
+
+Para parar os containers, execute na pasta principal:
+
+```bash
+docker compose down
+```
+
+### Opção 2: Execução local
 
 1. Acesse a pasta do backend:
 
@@ -167,20 +233,20 @@ cd backend
 2. Instale as dependências:
 
 ```bash
-npm install
+npm ci
 ```
 
-3. Crie o arquivo `.env` com base no `.env.example` e configure as variáveis necessárias para a conexão com PostgreSQL, autenticação JWT e configuração do CORS.
+3. Crie o arquivo `.env` com base no `.env.example` e configure as variáveis necessárias.
 
 4. Inicie o PostgreSQL e confirme que o banco está acessível.
 
-5. Execute as migrations pendentes:
+5. Execute as migrations:
 
 ```bash
 npm run migration:run
 ```
 
-6. Insira os dados de exemplo:
+6. Insira os dados de exemplo, se necessário:
 
 ```bash
 npm run seed
@@ -192,11 +258,9 @@ npm run seed
 npm run start:dev
 ```
 
-A API ficará disponível em:
+A API ficará disponível em http://localhost:3000.
 
-http://localhost:3000
-
-**Observação:** a execução das migrations depende de uma conexão válida com PostgreSQL e de um banco vazio compatível com a estrutura atual.
+**Observação:** as migrations devem ser executadas antes de utilizar o sistema, pois a criação automática das tabelas está desativada (`synchronize: false`).
 
 ## Documentação da API — Swagger/OpenAPI
 
