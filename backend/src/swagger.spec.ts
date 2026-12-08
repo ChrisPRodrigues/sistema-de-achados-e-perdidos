@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { OpenAPIObject } from '@nestjs/swagger';
+
 import { gerarDocumentoOpenAPI } from './swagger/swagger-document.js';
 
 describe('Documentação Swagger/OpenAPI', () => {
@@ -11,11 +12,7 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve gerar um documento OpenAPI válido estruturalmente', () => {
         expect(documento.openapi).toBeDefined();
-
-        expect(documento.info.title).toBe(
-            'API de achados e perdidos',
-        );
-
+        expect(documento.info.title).toBe('API de achados e perdidos');
         expect(documento.paths).toBeDefined();
     });
 
@@ -30,6 +27,12 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve documentar a rota inicial', () => {
         expect(documento.paths['/']?.get).toBeDefined();
+    });
+
+    it('deve documentar a rota de verificação de disponibilidade', () => {
+        expect(documento.paths['/health']?.get).toBeDefined();
+        expect(documento.paths['/health']?.get?.responses?.['200']).toBeDefined();
+        expect(documento.paths['/health']?.get?.responses?.['503']).toBeDefined();
     });
 
     it('deve documentar as rotas de usuários', () => {
@@ -65,23 +68,13 @@ describe('Documentação Swagger/OpenAPI', () => {
     });
 
     it('deve documentar a autenticação nas rotas protegidas', () => {
-        expect(
-            documento.paths['/usuarios']?.get?.security,
-        ).toContainEqual({ bearer: [] });
-
-        expect(
-            documento.paths['/categorias']?.post?.security,
-        ).toContainEqual({ bearer: [] });
+        expect(documento.paths['/usuarios']?.get?.security).toContainEqual({ bearer: [] });
+        expect(documento.paths['/categorias']?.post?.security).toContainEqual({ bearer: [] });
     });
 
     it('deve documentar a resposta 403 nas rotas restritas', () => {
-        expect(
-            documento.paths['/usuarios']?.get?.responses?.['403'],
-        ).toBeDefined();
-
-        expect(
-            documento.paths['/usuarios/{id}']?.patch?.responses?.['403'],
-        ).toBeDefined();
+        expect(documento.paths['/usuarios']?.get?.responses?.['403']).toBeDefined();
+        expect(documento.paths['/usuarios/{id}']?.patch?.responses?.['403']).toBeDefined();
     });
 
     it('deve documentar as rotas de autenticação', () => {
@@ -97,10 +90,7 @@ describe('Documentação Swagger/OpenAPI', () => {
         expect(documento.paths['/objetos/{id}']?.get).toBeDefined();
         expect(documento.paths['/objetos/{id}']?.patch).toBeDefined();
         expect(documento.paths['/objetos/{id}']?.delete).toBeDefined();
-
-        expect(
-            documento.paths['/objetos/{id}/devolucao']?.patch,
-        ).toBeDefined();
+        expect(documento.paths['/objetos/{id}/devolucao']?.patch).toBeDefined();
     });
 
     for (const recurso of [
@@ -112,18 +102,9 @@ describe('Documentação Swagger/OpenAPI', () => {
         it(`deve documentar todas as rotas de ${recurso}`, () => {
             expect(documento.paths[`/${recurso}`]?.get).toBeDefined();
             expect(documento.paths[`/${recurso}`]?.post).toBeDefined();
-
-            expect(
-                documento.paths[`/${recurso}/{id}`]?.get,
-            ).toBeDefined();
-
-            expect(
-                documento.paths[`/${recurso}/{id}`]?.patch,
-            ).toBeDefined();
-
-            expect(
-                documento.paths[`/${recurso}/{id}`]?.delete,
-            ).toBeDefined();
+            expect(documento.paths[`/${recurso}/{id}`]?.get).toBeDefined();
+            expect(documento.paths[`/${recurso}/{id}`]?.patch).toBeDefined();
+            expect(documento.paths[`/${recurso}/{id}`]?.delete).toBeDefined();
         });
     }
 

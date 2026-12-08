@@ -1,16 +1,27 @@
-import { Controller, Get } from '@nestjs/common';
+
+import {
+  Controller,
+  Get,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
   ApiResponse,
 } from '@nestjs/swagger';
+import { InjectDataSource } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 
 import { AppService } from './app.service.js';
 
 @ApiTags('Sistema')
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly appService: AppService,
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
+  ) {}
 
   @ApiOperation({
     summary: 'Consultar rota inicial da API',
@@ -30,24 +41,48 @@ export class AppController {
   }
 
   @ApiOperation({
-    summary: 'Verificar estado da API',
-    description: 'Informa se a aplicação está em funcionamento.',
+    summary: 'Verificar estado da API e conexão com o banco',
+    description:
+      'Verifica se a aplicação está em funcionamento e consegue acessar o banco de dados.',
   })
   @ApiResponse({
     status: 200,
-    description: 'API em funcionamento',
+    description: 'API em funcionamento e banco de dados conectado',
     schema: {
       example: {
         status: 'ok',
         message: 'API em funcionamento',
+        database: 'connected',
+      },
+    },
+  })
+  @ApiResponse({
+    status: 503,
+    description: 'Banco de dados indisponível',
+    schema: {
+      example: {
+        status: 'error',
+        message: 'Banco de dados indisponível',
+        database: 'disconnected',
       },
     },
   })
   @Get('health')
-  getHealth() {
-    return {
-      status: 'ok',
-      message: 'API em funcionamento',
-    };
+  async getHealth() {
+    try {
+      await this.dataSource.query('SELECT 1');
+
+      return {
+        status: 'ok',
+        message: 'API em funcionamento',
+        database: 'connected',
+      };
+    } catch {
+      throw new ServiceUnavailableException({
+        status: 'error',
+        message: 'Banco de dados indisponível',
+        database: 'disconnected',
+      });
+    }
   }
 }

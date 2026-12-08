@@ -27,25 +27,40 @@
     },
     "/health": {
       "get": {
-        "description": "Informa se a aplicação está em funcionamento.",
+        "description": "Verifica se a aplicação está em funcionamento e consegue acessar o banco de dados.",
         "operationId": "AppController_getHealth",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "API em funcionamento",
+            "description": "API em funcionamento e banco de dados conectado",
             "content": {
               "application/json": {
                 "schema": {
                   "example": {
                     "status": "ok",
-                    "message": "API em funcionamento"
+                    "message": "API em funcionamento",
+                    "database": "connected"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Banco de dados indisponível",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": "error",
+                    "message": "Banco de dados indisponível",
+                    "database": "disconnected"
                   }
                 }
               }
             }
           }
         },
-        "summary": "Verificar estado da API",
+        "summary": "Verificar estado da API e conexão com o banco",
         "tags": [
           "Sistema"
         ]

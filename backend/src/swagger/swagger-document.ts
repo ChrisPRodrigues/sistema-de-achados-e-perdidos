@@ -1,5 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { SwaggerModule, type OpenAPIObject } from '@nestjs/swagger';
+import { DataSource } from 'typeorm';
 
 import { criarConfiguracaoSwagger } from './swagger.config.js';
 
@@ -60,6 +61,12 @@ export async function gerarDocumentoOpenAPI(): Promise<OpenAPIObject> {
         ],
         providers: [
             AppService,
+            {
+                provide: DataSource,
+                useValue: {
+                    query: async () => [{ '?column?': 1 }],
+                },
+            },
             { provide: UsuariosService, useValue: {} },
             { provide: LocaisService, useValue: {} },
             { provide: CategoriasService, useValue: {} },
