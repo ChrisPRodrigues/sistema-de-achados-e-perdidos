@@ -380,3 +380,20 @@ O desenvolvimento é realizado de forma colaborativa utilizando Git e GitHub.
 ## Instituição
 
 Projeto acadêmico desenvolvido no curso de Análise e Desenvolvimento de Sistemas do Instituto Federal de Pernambuco (IFPE) — Campus Palmares.
+
+## Validação funcional da API publicada
+
+**Data:** 08/12/2026
+
+Foi realizada a validação funcional da API publicada, contemplando as principais operações do sistema.
+
+Foram verificadas:
+
+- Cadastro, consulta, atualização e exclusão de objetos;
+- Funcionamento das solicitações e devoluções;
+- Persistência dos comprovantes e históricos após o reinício da aplicação;
+- Permissões de acesso dos perfis de aluno e docente;
+- Respostas da API para operações autorizadas e não autorizadas.
+
+**Resultado:** todas as verificações funcionais realizadas foram aprovadas.
+
