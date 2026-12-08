@@ -95,11 +95,13 @@ npm install
 npm run migration:run
 ```
 
-6. Insira os dados de exemplo:
+6. Se necessário, insira os dados de exemplo em um banco de desenvolvimento vazio:
 
 ```bash
 npm run seed
 ```
+
+**Atenção:** o seed não deve ser executado em um banco que já possui os dados cadastrados ou em produção sem antes verificar seu conteúdo e funcionamento.
 
 7. Inicie a aplicação:
 
@@ -110,6 +112,43 @@ npm run start:dev
 A API ficará disponível em:
 
 http://localhost:3000
+
+## Implantação em produção
+
+A API foi implantada utilizando:
+
+- **Render:** hospedagem da API.
+- **Neon:** banco de dados PostgreSQL.
+
+Endereço da API:
+
+https://sistema-de-achados-e-perdidos.onrender.com
+
+O banco de dados utiliza as variáveis de ambiente configuradas no painel do Render. As credenciais não devem ser armazenadas no repositório.
+
+### Migrations em produção
+
+As migrations foram executadas no banco PostgreSQL hospedado no Neon por meio do comando:
+
+```bash
+npm run migration:run
+```
+
+A verificação posterior confirmou a aplicação das 11 migrations existentes.
+
+### Verificação da implantação
+
+O funcionamento da implantação foi verificado por meio de:
+
+- Consulta ao endpoint `/health`, com retorno de status `ok`.
+- Cadastro de usuário pela API.
+- Login e geração de token JWT.
+- Consulta autenticada ao endpoint de categorias.
+- Comunicação entre a API hospedada no Render e o banco PostgreSQL no Neon.
+
+Endpoint de saúde:
+
+https://sistema-de-achados-e-perdidos.onrender.com/health
 
 ## Testes automatizados
 
