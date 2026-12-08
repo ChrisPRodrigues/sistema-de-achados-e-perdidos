@@ -2,10 +2,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import {
-    DocumentBuilder,
     SwaggerModule,
     type OpenAPIObject,
 } from '@nestjs/swagger';
+
+import { criarConfiguracaoSwagger } from './swagger/swagger.config.js';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -91,14 +92,10 @@ describe('Documentação Swagger/OpenAPI', () => {
 
         await app.init();
 
-        const config = new DocumentBuilder()
-            .setTitle('API de Achados e Perdidos')
-            .setDescription('Documentação da API')
-            .setVersion('1.0')
-            .addBearerAuth()
-            .build();
-
-        documento = SwaggerModule.createDocument(app, config);
+        documento = SwaggerModule.createDocument(
+            app,
+            criarConfiguracaoSwagger(),
+        );
     });
 
     afterAll(async () => {
@@ -107,9 +104,11 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve gerar um documento OpenAPI válido estruturalmente', () => {
         expect(documento.openapi).toBeDefined();
+
         expect(documento.info.title).toBe(
-            'API de Achados e Perdidos',
+            'API de achados e perdidos',
         );
+
         expect(documento.paths).toBeDefined();
     });
 
@@ -177,6 +176,7 @@ describe('Documentação Swagger/OpenAPI', () => {
             documento.paths['/usuarios/{id}']?.patch?.responses?.['403'],
         ).toBeDefined();
     });
+
     it('deve documentar as rotas de autenticação', () => {
         expect(documento.paths['/auth/login']?.post).toBeDefined();
         expect(documento.paths['/auth/cadastro']?.post).toBeDefined();
@@ -222,6 +222,7 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve documentar os DTOs dos demais módulos', () => {
         const schemas = documento.components?.schemas;
+
         const dtosEsperados = [
             'LoginDto',
             'CadastroDto',
