@@ -12,7 +12,7 @@ describe('Documentação Swagger/OpenAPI', () => {
 
     it('deve gerar um documento OpenAPI válido estruturalmente', () => {
         expect(documento.openapi).toBeDefined();
-        expect(documento.info.title).toBe('API de achados e perdidos');
+        expect(documento.info.title).toBe('Sistema de Achados e Perdidos');
         expect(documento.paths).toBeDefined();
     });
 
