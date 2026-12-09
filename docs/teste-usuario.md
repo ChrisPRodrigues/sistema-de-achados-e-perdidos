@@ -1,22 +1,22 @@
-# Teste com Usuário Externo
+Teste com Usuário Externo
 
 ## 1. Objetivo
 
-Avaliar a compreensão, a facilidade de utilização e a clareza da documentação do Sistema de Achados e Perdidos, identificando dificuldades, dúvidas e oportunidades de melhoria.
+Avaliar se uma pessoa externa à equipe consegue compreender e utilizar as funcionalidades documentadas do Sistema de Achados e Perdidos, identificando possíveis dificuldades de navegação, dúvidas, problemas de compreensão e oportunidades de melhoria.
 
-A avaliação está organizada em duas etapas distintas:
+A avaliação está organizada em duas partes distintas:
 
-- **Verificação técnica:** testes de funcionamento da API realizados previamente pela integrante responsável.
-- **Teste de usabilidade:** sessão planejada com uma pessoa externa à equipe, que deverá executar as atividades sem receber instruções detalhadas.
+- **Verificações técnicas:** testes realizados pela integrante responsável para confirmar o funcionamento dos recursos da API.
+- **Teste de usabilidade:** avaliação com uma pessoa externa à equipe, observando sua experiência ao utilizar a documentação e tentar executar as atividades propostas.
 
-Os resultados técnicos não devem ser confundidos com resultados de observação de um participante real.
+O teste utiliza a documentação Swagger da API. Portanto, a avaliação considera também se uma pessoa sem conhecimento técnico consegue compreender as informações apresentadas nessa documentação.
 
-## 2. Identificação e preparação
+## 2. Identificação do teste real
 
-- **Participante real:** Participante 01 (identificação anônima).
-- **Perfil esperado:** pessoa sem conhecimento técnico prévio sobre APIs ou Swagger.
-- **Responsável pelo acompanhamento:** integrante responsável pelo teste.
-- **Ambiente:** ambiente local de desenvolvimento.
+As informações abaixo deverão ser preenchidas após a realização da sessão com o participante externo.
+
+- **Participante:** Participante 01 (identificação anônima).
+- **Perfil:** pessoa externa à equipe, preferencialmente sem experiência com desenvolvimento de APIs.
 - **Data:** preencher após a sessão.
 - **Duração:** preencher após a sessão.
 - **Versão do sistema:** preencher após a identificação.
@@ -42,13 +42,13 @@ O responsável pelo acompanhamento deverá evitar explicar antecipadamente onde 
 
 Durante a sessão, deverão ser observados:
 
-- Facilidade para compreender as instruções;
-- Facilidade para localizar as funcionalidades;
-- Dúvidas sobre termos técnicos;
-- Dificuldades de navegação;
-- Compreensão das respostas apresentadas;
-- Mensagens de erro e suas interpretações;
-- Sugestões e comentários espontâneos;
+- Facilidade para compreender as instruções.
+- Facilidade para localizar as funcionalidades.
+- Dúvidas sobre termos técnicos.
+- Dificuldades de navegação.
+- Compreensão das respostas apresentadas.
+- Mensagens de erro e suas interpretações.
+- Sugestões e comentários espontâneos.
 - Tarefas concluídas e não concluídas.
 
 O participante poderá interromper a atividade a qualquer momento.
@@ -57,7 +57,7 @@ O participante poderá interromper a atividade a qualquer momento.
 
 ### Orientação inicial
 
-Você irá conhecer a documentação de um sistema de Achados e Perdidos.
+Você irá conhecer a documentação de um Sistema de Achados e Perdidos.
 
 Não é necessário ter conhecimento de programação. Tente realizar as atividades com as informações disponíveis na tela. Se não souber como continuar, explique sua dúvida ao responsável pelo acompanhamento.
 
@@ -83,13 +83,13 @@ Execute a consulta sem preencher filtros.
 
 ### Tarefa 4 — Pesquisar pelo nome
 
-Tente localizar a opção de pesquisa por nome e utilize o termo fictício "mochila".
+Tente localizar a opção de pesquisa por nome e utilize o termo fictício `mochila`.
 
 **Objetivo:** verificar se o campo de pesquisa é fácil de identificar e utilizar.
 
 ### Tarefa 5 — Filtrar pelo status
 
-Procure a opção que permite filtrar os objetos pelo status "encontrado".
+Procure a opção que permite filtrar os objetos pelo status `encontrado`.
 
 **Objetivo:** avaliar se os filtros são compreensíveis.
 
@@ -113,74 +113,94 @@ Com a conta de aluno, tente acessar a funcionalidade destinada exclusivamente ao
 
 **Observação:** o responsável deverá explicar, ao final, que a restrição é uma medida de segurança esperada.
 
-## 5. Registro dos resultados técnicos já verificados
+## 5. Avaliação simulada — Daniel (cenário fictício)
 
-Os resultados abaixo foram obtidos pela integrante responsável durante a preparação do teste. Eles representam verificações técnicas da API, não observações de um participante externo.
+Esta seção apresenta uma simulação de como poderia ocorrer a avaliação com um usuário externo chamado Daniel.
 
-| Verificação | Resultado técnico | Situação |
-|---|---|---|
-| Consulta geral de objetos | HTTP 200 | Funcionou |
-| Busca por nome (mochila) | HTTP 200 | Funcionou |
-| Filtro por status (encontrado) | HTTP 200 | Funcionou |
-| Login com conta fictícia | HTTP 200 | Funcionou |
-| Consulta do usuário autenticado | HTTP 200 | Funcionou |
-| Acesso de aluno à área docente | HTTP 403 | Restrição aplicada corretamente |
+Daniel é um personagem fictício, utilizado apenas para exemplificar a aplicação do roteiro. Ele não participou de uma sessão real de teste. Portanto, os pontos descritos abaixo representam situações hipotéticas que deverão ser verificadas durante a avaliação efetiva.
 
-A consulta de objetos foi realizada em um banco de desenvolvimento sem registros de objetos cadastrados. Portanto, os resultados HTTP 200 confirmam o processamento das requisições, mas não comprovam a apresentação de resultados de pesquisa.
+### 5.1. Perfil hipotético
 
-## 6. Simulação de roteiro — Daniel
+- **Nome fictício:** Daniel.
+- **Conhecimento técnico:** sem experiência com desenvolvimento de APIs.
+- **Familiaridade com o sistema:** primeiro contato com a aplicação.
+- **Objetivo:** encontrar informações sobre objetos perdidos e compreender as funcionalidades disponíveis.
 
-Esta seção representa uma simulação fictícia de aplicação do roteiro, utilizada para organizar as atividades e antecipar possíveis pontos de atenção.
+### 5.2. Situações que poderão ser observadas
 
-- **Participante simulado:** Daniel.
-- **Perfil hipotético:** pessoa sem conhecimento técnico prévio sobre APIs ou Swagger.
-- **Natureza:** simulação, sem participação de uma pessoa real.
-
-| Atividade | Aspecto a avaliar na simulação |
+| Atividade | Possível dificuldade ou observação |
 |---|---|
-| Acesso ao Swagger | Compreensão da página inicial |
-| Localização das funcionalidades | Facilidade de encontrar os recursos |
-| Consulta de objetos | Compreensão da operação de consulta |
-| Busca por nome | Identificação do campo de pesquisa |
-| Filtro por status | Compreensão das opções disponíveis |
-| Login | Entendimento dos campos de autenticação |
-| Consulta do usuário | Compreensão da finalidade da funcionalidade |
-| Restrição por perfil | Interpretação da mensagem de acesso negado |
+| Acessar o Swagger | Daniel pode não compreender inicialmente o que é uma documentação de API. |
+| Consultar objetos | Pode ter dúvidas sobre qual operação utilizar para visualizar os objetos. |
+| Buscar um objeto | Pode não identificar facilmente quais parâmetros devem ser preenchidos. |
+| Realizar login | Pode precisar de orientação para compreender os campos necessários. |
+| Identificar funcionalidades protegidas | Pode não entender por que algumas operações exigem autenticação. |
+| Acessar área docente | Pode ficar em dúvida ao receber uma mensagem de acesso negado. |
 
-**Importante:** esta simulação não representa resultados observados e não deverá ser apresentada como uma sessão real de teste.
+### 5.3. Possíveis melhorias a investigar
 
-## 7. Registro da sessão real
+A partir desse cenário hipotético, alguns pontos merecem atenção durante o teste real:
 
-Esta seção deverá ser preenchida somente após a realização efetiva do teste com o participante externo.
+- Melhorar a clareza dos nomes e das descrições das operações.
+- Facilitar a identificação dos parâmetros necessários para as consultas.
+- Apresentar mensagens de retorno mais compreensíveis.
+- Explicar de maneira clara quando uma funcionalidade exige autenticação ou determinado perfil de usuário.
 
-| Atividade | Resultado observado | Dificuldades ou dúvidas | Concluída? |
+**Importante:** as situações e dificuldades desta seção são hipóteses de observação, não resultados de uma avaliação realizada com Daniel.
+
+## 6. Registro dos resultados do teste real
+
+Os resultados abaixo deverão ser preenchidos durante ou imediatamente após a sessão com o participante externo.
+
+| Atividade | Resultado observado | Dificuldades encontradas | Concluída? |
 |---|---|---|---|
 | Acesso ao Swagger | A preencher | A preencher | A preencher |
 | Localização das funcionalidades | A preencher | A preencher | A preencher |
 | Consulta de objetos | A preencher | A preencher | A preencher |
-| Busca por nome | A preencher | A preencher | A preencher |
-| Filtro por status | A preencher | A preencher | A preencher |
+| Busca por nome (`mochila`) | A preencher | A preencher | A preencher |
+| Filtro por status (`encontrado`) | A preencher | A preencher | A preencher |
 | Login | A preencher | A preencher | A preencher |
 | Consulta do usuário autenticado | A preencher | A preencher | A preencher |
 | Restrição por perfil | A preencher | A preencher | A preencher |
 
-## 8. Observações do participante
+## 7. Observações do participante
 
 Registrar comentários espontâneos, dúvidas, sugestões e impressões apresentados durante a sessão.
 
 **Registro:** A preencher após o teste real.
 
+## 8. Verificações técnicas complementares
+
+Além da avaliação de usabilidade, foram realizadas verificações técnicas das funcionalidades da API utilizando uma conta fictícia de teste.
+
+| Verificação | Resultado técnico | Situação |
+|---|---|---|
+| Consulta geral de objetos | HTTP 200 | Requisição processada |
+| Busca por nome (`mochila`) | HTTP 200 | Requisição processada |
+| Filtro por status (`encontrado`) | HTTP 200 | Requisição processada |
+| Login com conta fictícia | HTTP 200 | Autenticação realizada |
+| Consulta do usuário autenticado | HTTP 200 | Requisição processada |
+| Acesso de aluno à área docente | HTTP 403 | Restrição aplicada corretamente |
+
+A consulta de objetos foi realizada em um banco de desenvolvimento sem registros de objetos cadastrados. Portanto, os resultados HTTP 200 confirmam o processamento das requisições, mas não comprovam a apresentação de resultados de pesquisa.
+
+Essas verificações técnicas não substituem a avaliação de usabilidade com um participante externo.
+
 ## 9. Problemas identificados e possíveis correções
+
+Esta tabela deverá ser preenchida com base nas dificuldades efetivamente observadas durante o teste real.
 
 | Problema identificado | Impacto na utilização | Correção ou melhoria proposta | Situação |
 |---|---|---|---|
-| A preencher após o teste real | A preencher | A preencher | A preencher |
+| A preencher após o teste real | A preencher | A preencher | Pendente |
 
 ## 10. Conclusão
 
-A conclusão deverá ser elaborada após a sessão real, considerando as tarefas concluídas, as dificuldades observadas, a compreensão da documentação e as sugestões do participante.
+A avaliação com usuário externo tem como finalidade identificar se as funcionalidades do Sistema de Achados e Perdidos são compreensíveis para pessoas que não participaram de seu desenvolvimento.
 
-Até a realização da sessão, os resultados disponíveis correspondem apenas às verificações técnicas da API e à preparação do roteiro.
+A simulação apresentada com Daniel serve como exemplo de situações que podem ser observadas, mas não representa uma sessão real de avaliação.
+
+A conclusão definitiva será elaborada após a realização do teste com o participante externo, considerando os resultados obtidos, as dificuldades encontradas, os pontos positivos e as melhorias identificadas.
 
 ## 11. Testes futuros
 
@@ -189,3 +209,7 @@ O roteiro poderá ser reutilizado com outros participantes, preferencialmente co
 Cada sessão deverá possuir registros próprios, incluindo perfil, data, duração, atividades realizadas, dificuldades, comentários e sugestões.
 
 Os resultados de simulações deverão permanecer identificados como fictícios e separados dos resultados obtidos com participantes reais.
+
+---
+
+**Nota sobre o andamento:** o roteiro e as verificações técnicas estão documentados. A avaliação real com participante externo ainda precisa ser realizada, e este documento deverá ser atualizado com seus resultados.
