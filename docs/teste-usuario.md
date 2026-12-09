@@ -1,4 +1,4 @@
-Teste com Usuário Externo
+# TESTE COM USUÁRIO EXTERNO
 
 ## 1. Objetivo
 
@@ -13,34 +13,26 @@ O teste utiliza a documentação Swagger da API. Portanto, a avaliação conside
 
 ## 2. Identificação do teste real
 
-As informações abaixo deverão ser preenchidas após a realização da sessão com o participante externo.
-
 - **Participante:** Participante 01 (identificação anônima).
-- **Perfil:** pessoa externa à equipe, preferencialmente sem experiência com desenvolvimento de APIs.
-- **Data:** preencher após a sessão.
-- **Duração:** preencher após a sessão.
-- **Versão do sistema:** preencher após a identificação.
+- **Perfil:** pessoa externa à equipe.
+- **Data:** 09/12/2026.
+- **Horário:** aproximadamente das 15h às 16h.
+- **Duração:** aproximadamente 1 hora.
+- **Versão do sistema:** ambiente de produção, hospedado na plataforma Render.
 
 ### 2.1. Preparação técnica
 
-Antes da sessão, o responsável deverá:
+O participante recebeu acesso à documentação Swagger da API e às credenciais fictícias disponibilizadas exclusivamente para a avaliação.
 
-1. Iniciar a API no ambiente local.
-2. Confirmar que a API está funcionando pelo endpoint de saúde.
-3. Abrir a documentação Swagger.
-4. Disponibilizar uma conta fictícia preparada exclusivamente para o teste.
-5. Confirmar que os dados utilizados são fictícios.
-6. Orientar o participante a não compartilhar senhas ou tokens.
+O teste foi realizado utilizando o ambiente de produção do sistema, sem necessidade de executar a aplicação localmente.
 
-O participante deverá utilizar o ambiente de teste. Não deverão ser utilizados dados pessoais ou credenciais reais.
+Foram utilizados dados e credenciais fictícios, evitando a exposição de informações pessoais.
 
 ## 3. Procedimento do teste real
 
-O participante deverá receber as tarefas descritas neste documento e tentar executá-las de maneira independente.
+O participante recebeu acesso à documentação Swagger e tentou utilizar as funcionalidades disponíveis.
 
-O responsável pelo acompanhamento deverá evitar explicar antecipadamente onde clicar ou como executar cada atividade. Caso o participante não consiga prosseguir, a dificuldade deverá ser registrada antes de qualquer orientação.
-
-Durante a sessão, deverão ser observados:
+Durante a avaliação, foram considerados os seguintes aspectos:
 
 - Facilidade para compreender as instruções.
 - Facilidade para localizar as funcionalidades.
@@ -48,10 +40,10 @@ Durante a sessão, deverão ser observados:
 - Dificuldades de navegação.
 - Compreensão das respostas apresentadas.
 - Mensagens de erro e suas interpretações.
-- Sugestões e comentários espontâneos.
+- Sugestões e comentários apresentados.
 - Tarefas concluídas e não concluídas.
 
-O participante poderá interromper a atividade a qualquer momento.
+O participante teve liberdade para tentar executar as operações de acordo com as informações apresentadas na documentação.
 
 ## 4. Roteiro de atividades para o participante real
 
@@ -117,7 +109,7 @@ Com a conta de aluno, tente acessar a funcionalidade destinada exclusivamente ao
 
 Esta seção apresenta uma simulação de como poderia ocorrer a avaliação com um usuário externo chamado Daniel.
 
-Daniel é um personagem fictício, utilizado apenas para exemplificar a aplicação do roteiro. Ele não participou de uma sessão real de teste. Portanto, os pontos descritos abaixo representam situações hipotéticas que deverão ser verificadas durante a avaliação efetiva.
+Daniel é um personagem fictício, utilizado apenas para exemplificar a aplicação do roteiro. Ele não participou de uma sessão real de teste. Portanto, os pontos descritos abaixo representam situações hipotéticas que poderão ser verificadas durante avaliações futuras.
 
 ### 5.1. Perfil hipotético
 
@@ -139,7 +131,7 @@ Daniel é um personagem fictício, utilizado apenas para exemplificar a aplicaç
 
 ### 5.3. Possíveis melhorias a investigar
 
-A partir desse cenário hipotético, alguns pontos merecem atenção durante o teste real:
+A partir desse cenário hipotético, alguns pontos merecem atenção durante os testes:
 
 - Melhorar a clareza dos nomes e das descrições das operações.
 - Facilitar a identificação dos parâmetros necessários para as consultas.
@@ -150,28 +142,46 @@ A partir desse cenário hipotético, alguns pontos merecem atenção durante o t
 
 ## 6. Registro dos resultados do teste real
 
-Os resultados abaixo deverão ser preenchidos durante ou imediatamente após a sessão com o participante externo.
+O participante conseguiu acessar a API e realizar algumas operações, mas encontrou dificuldades em determinadas funcionalidades.
 
 | Atividade | Resultado observado | Dificuldades encontradas | Concluída? |
 |---|---|---|---|
-| Acesso ao Swagger | A preencher | A preencher | A preencher |
-| Localização das funcionalidades | A preencher | A preencher | A preencher |
-| Consulta de objetos | A preencher | A preencher | A preencher |
-| Busca por nome (`mochila`) | A preencher | A preencher | A preencher |
-| Filtro por status (`encontrado`) | A preencher | A preencher | A preencher |
-| Login | A preencher | A preencher | A preencher |
-| Consulta do usuário autenticado | A preencher | A preencher | A preencher |
-| Restrição por perfil | A preencher | A preencher | A preencher |
+| Acesso à documentação/API | Conseguiu acessar a API pela URL de produção. | Não foram relatadas dificuldades iniciais de acesso. | Sim |
+| Localização das funcionalidades | Encontrou as categorias e operações disponíveis no Swagger. | Não foram relatadas dificuldades específicas. | Sim |
+| Consulta de objetos | A listagem funcionou e retornou total de zero registros. | Não havia objetos cadastrados. | Sim |
+| Busca por nome (`mochila`) | Não informada no relatório do participante. | Não avaliada. | Não avaliada |
+| Filtro por status (`encontrado`) | Não informado no relatório do participante. | Não avaliado. | Não avaliada |
+| Login | A autenticação ocorreu corretamente com as credenciais fornecidas. | Não foram relatadas dificuldades no login. | Sim |
+| Consulta do usuário autenticado | A requisição retornou mensagem de ausência do token. | O token não foi enviado ou reconhecido na requisição. | Não |
+| Restrição por perfil | Não foi possível concluir a avaliação específica da restrição entre aluno e docente. | Houve uma negativa de permissão ao tentar cadastrar um objeto encontrado. | Parcialmente |
+
+### 6.1. Observações técnicas adicionais
+
+Durante a avaliação, também foram relatadas as seguintes situações:
+
+- **Endpoint principal:** o acesso à URL principal da API retornou a mensagem padrão "Hello World!".
+- **Endpoint `/health`:** houve divergência entre a indicação apresentada inicialmente na documentação e o resultado obtido pelo acesso direto à URL, que retornou a mensagem "Tudo certo 👍".
+- **Autenticação por token:** o token funcionou inicialmente, mas, após determinado período, foi necessário realizar novamente a autorização no Swagger.
+- **Cadastro de objeto encontrado:** mesmo após a autenticação, o participante recebeu uma resposta indicando falta de permissão.
+
+A tentativa de cadastro não deve ser confundida com a avaliação específica da restrição de acesso à área docente, pois são operações distintas.
 
 ## 7. Observações do participante
 
-Registrar comentários espontâneos, dúvidas, sugestões e impressões apresentados durante a sessão.
+Com base no relatório apresentado pelo participante externo, foram registradas as seguintes observações:
 
-**Registro:** A preencher após o teste real.
+1. O acesso inicial à API ocorreu normalmente.
+2. A consulta de objetos funcionou, mas não apresentou registros cadastrados.
+3. O login foi realizado com sucesso utilizando as credenciais fornecidas.
+4. A autorização por token funcionou inicialmente, sendo necessário autorizá-lo novamente após determinado período.
+5. A tentativa de cadastro de objeto encontrado foi bloqueada por falta de permissão.
+6. A consulta de identificação do usuário apresentou uma mensagem informando a ausência do token.
+
+O participante também identificou uma divergência na indicação de funcionamento do endpoint `/health` entre a documentação e o acesso direto.
 
 ## 8. Verificações técnicas complementares
 
-Além da avaliação de usabilidade, foram realizadas verificações técnicas das funcionalidades da API utilizando uma conta fictícia de teste.
+Além da avaliação de usabilidade, foram realizadas verificações técnicas das funcionalidades da API pela integrante responsável, utilizando uma conta fictícia de teste.
 
 | Verificação | Resultado técnico | Situação |
 |---|---|---|
@@ -184,23 +194,33 @@ Além da avaliação de usabilidade, foram realizadas verificações técnicas d
 
 A consulta de objetos foi realizada em um banco de desenvolvimento sem registros de objetos cadastrados. Portanto, os resultados HTTP 200 confirmam o processamento das requisições, mas não comprovam a apresentação de resultados de pesquisa.
 
-Essas verificações técnicas não substituem a avaliação de usabilidade com um participante externo.
+Essas verificações técnicas não substituem a avaliação de usabilidade com o participante externo. Da mesma forma, os resultados técnicos da equipe não devem ser confundidos com os resultados relatados pelo participante.
 
 ## 9. Problemas identificados e possíveis correções
 
-Esta tabela deverá ser preenchida com base nas dificuldades efetivamente observadas durante o teste real.
+Com base no relatório do participante externo, foram identificados pontos que precisam de investigação e possíveis melhorias.
 
 | Problema identificado | Impacto na utilização | Correção ou melhoria proposta | Situação |
 |---|---|---|---|
-| A preencher após o teste real | A preencher | A preencher | Pendente |
+| Divergência na indicação do endpoint `/health` | Pode gerar dúvidas sobre a disponibilidade da API. | Verificar a resposta apresentada pelo Swagger e sua documentação. | Pendente de análise |
+| Ausência de objetos cadastrados | Impede visualizar resultados reais na listagem. | Preparar registros fictícios para testes futuros em ambiente apropriado. | Pendente |
+| Negativa de permissão no cadastro | Impediu concluir a operação de cadastro. | Verificar o perfil da conta utilizada e as permissões exigidas pela rota. | Pendente de análise |
+| Necessidade de nova autorização | Interrompe a continuidade das operações protegidas. | Verificar a validade do JWT e orientar sobre a renovação da autorização. | Pendente de análise |
+| Ausência do token na consulta do usuário | Impediu consultar os dados do usuário autenticado. | Verificar a configuração de autenticação da rota e o envio do cabeçalho Authorization pelo Swagger. | Pendente de análise |
 
 ## 10. Conclusão
 
-A avaliação com usuário externo tem como finalidade identificar se as funcionalidades do Sistema de Achados e Perdidos são compreensíveis para pessoas que não participaram de seu desenvolvimento.
+O teste realizado com um participante externo permitiu avaliar o acesso à documentação Swagger e o funcionamento de algumas funcionalidades do Sistema de Achados e Perdidos em ambiente de produção.
 
-A simulação apresentada com Daniel serve como exemplo de situações que podem ser observadas, mas não representa uma sessão real de avaliação.
+Durante a avaliação, foi possível confirmar o funcionamento do acesso à API, da consulta geral de objetos e da autenticação por meio do login.
 
-A conclusão definitiva será elaborada após a realização do teste com o participante externo, considerando os resultados obtidos, as dificuldades encontradas, os pontos positivos e as melhorias identificadas.
+Entretanto, também foram identificadas dificuldades relacionadas às permissões de cadastro, ao envio do token de autenticação na consulta dos dados do usuário e à necessidade de renovar a autorização após determinado período.
+
+A ausência de objetos cadastrados também limitou a avaliação das funcionalidades de consulta, pois não foi possível visualizar resultados de registros existentes.
+
+O teste demonstrou a importância da participação de usuários externos no processo de validação, permitindo identificar situações que podem passar despercebidas durante os testes realizados exclusivamente pela equipe de desenvolvimento.
+
+Os problemas observados foram registrados para investigação e possíveis melhorias, contribuindo para o aprimoramento da segurança, da documentação e da experiência de utilização do sistema.
 
 ## 11. Testes futuros
 
@@ -212,4 +232,4 @@ Os resultados de simulações deverão permanecer identificados como fictícios 
 
 ---
 
-**Nota sobre o andamento:** o roteiro e as verificações técnicas estão documentados. A avaliação real com participante externo ainda precisa ser realizada, e este documento deverá ser atualizado com seus resultados.
+**Nota sobre o andamento:** o roteiro, as verificações técnicas e o primeiro teste com participante externo foram documentados. Os problemas identificados permanecem registrados para análise e possíveis correções.
