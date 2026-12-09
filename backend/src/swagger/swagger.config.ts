@@ -1,10 +1,10 @@
-import { DocumentBuilder } from '@nestjs/swagger';
+﻿import { DocumentBuilder } from '@nestjs/swagger';
 
 export function criarConfiguracaoSwagger() {
   return new DocumentBuilder()
-    .setTitle('API de achados e perdidos')
+    .setTitle('Sistema de Achados e Perdidos')
     .setDescription(
-      'Documentação da API do Sistema de Achados e Perdidos',
+      'Documenta\u00e7\u00e3o da API do Sistema de Achados e Perdidos.',
     )
     .setVersion('1.0')
     .addBearerAuth()

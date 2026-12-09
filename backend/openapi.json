@@ -2118,8 +2118,8 @@
     }
   },
   "info": {
-    "title": "API de achados e perdidos",
-    "description": "Documentação da API do Sistema de Achados e Perdidos",
+    "title": "Sistema de Achados e Perdidos",
+    "description": "Documentação da API do Sistema de Achados e Perdidos.",
     "version": "1.0",
     "contact": {}
   },
